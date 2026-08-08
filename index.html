@@ -1,0 +1,2516 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Clínica Veterinária Melhores Amigos — Atendimento 24 horas em São Sebastião, SP. Consultas, cirurgias, exames, vacinação e especialidade felina." />
+  <title>Clínica Veterinária Melhores Amigos | São Sebastião – SP</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230B3D3A'/><text y='.9em' font-size='72' x='12'>🐾</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── TOKENS ─── */
+    :root {
+      --ocean:     #0B3D3A;
+      --teal:      #2A9D8F;
+      --teal-lt:   #3DBCAD;
+      --teal-xl:   #C7F0EB;
+      --sand:      #F4A544;
+      --sand-lt:   #FEF3E2;
+      --coral:     #E76F51;
+      --parchment: #FAFCFB;
+      --cream:     #F2F8F7;
+      --ink:       #1A2E2C;
+      --muted:     #4A706C;
+      --faint:     #8FADA9;
+      --border:    #D5EDEA;
+      --white:     #ffffff;
+
+      --display: 'Playfair Display', Georgia, serif;
+      --body:    'DM Sans', system-ui, sans-serif;
+      --mono:    'DM Mono', monospace;
+
+      --r:    12px;
+      --r-lg: 20px;
+
+      --sh-sm: 0 1px 4px rgba(11,61,58,.06), 0 2px 8px rgba(11,61,58,.04);
+      --sh-md: 0 4px 20px rgba(11,61,58,.09), 0 2px 8px rgba(11,61,58,.05);
+      --sh-lg: 0 12px 48px rgba(11,61,58,.12), 0 4px 16px rgba(11,61,58,.06);
+    }
+
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--body);
+      background: var(--parchment);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ─── NAV ─── */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 14px 0;
+      background: var(--ocean);
+      transition: background 300ms, padding 300ms, box-shadow 300ms;
+    }
+
+    #nav.scrolled {
+      background: #082E2B;
+      padding: 10px 0;
+      box-shadow: 0 2px 16px rgba(0,0,0,.25);
+    }
+
+    .nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .brand-icon {
+      width: 42px; height: 42px;
+      background: var(--ocean);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .brand-icon svg { width: 22px; height: 22px; color: var(--sand); }
+
+    .brand-copy strong {
+      display: block;
+      font-family: var(--display);
+      font-size: .88rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .brand-copy span { font-size: .68rem; color: rgba(255,255,255,.65); letter-spacing: .04em; white-space: nowrap; }
+
+    nav ul { display: flex; list-style: none; gap: 2px; align-items: center; }
+
+    nav ul a {
+      font-size: .88rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.8);
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: color 180ms, background 180ms;
+    }
+
+    nav ul a:hover { color: #ffffff; background: rgba(255,255,255,.12); }
+
+    .nav-phone {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--body);
+      font-size: .85rem;
+      font-weight: 700;
+      color: var(--white);
+      background: #25D366;
+      padding: 10px 20px;
+      border-radius: 8px;
+      transition: background 200ms, transform 150ms;
+      white-space: nowrap;
+    }
+
+    .nav-phone:hover { background: #1EBF5A; transform: translateY(-1px); }
+    .nav-phone svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: 1.5px solid rgba(255,255,255,.35);
+      border-radius: 8px;
+      padding: 8px;
+      cursor: pointer;
+    }
+
+    .hamburger span { display: block; width: 20px; height: 2px; background: #ffffff; border-radius: 2px; }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 68px; left: 16px; right: 16px;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-lg);
+      box-shadow: var(--sh-lg);
+      padding: 16px;
+      z-index: 99;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-drawer.open { display: flex; }
+
+    .mobile-drawer a {
+      padding: 13px 16px;
+      font-size: .95rem;
+      font-weight: 500;
+      color: var(--muted);
+      border-radius: 8px;
+      transition: background 180ms, color 180ms;
+    }
+
+    .mobile-drawer a:hover { background: var(--cream); color: var(--ocean); }
+
+    .mobile-drawer .m-cta {
+      margin-top: 8px;
+      background: var(--ocean);
+      color: var(--white);
+      font-family: var(--mono);
+      text-align: center;
+      border-radius: 8px;
+    }
+
+    .mobile-drawer .m-cta:hover { background: var(--teal); color: var(--white); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(148deg, #062825 0%, #0B3D3A 38%, #0F5249 68%, #1A6B5D 85%, #1E7D6A 100%);
+      position: relative;
+      overflow: hidden;
+      padding: 140px 28px 120px;
+    }
+
+    /* Coastal light effect */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -40%; right: -15%;
+      width: 70%; height: 120%;
+      background: radial-gradient(ellipse at 60% 30%, rgba(244,165,68,.18) 0%, rgba(244,165,68,.06) 40%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Subtle wave texture */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 20% 80%, rgba(42,157,143,.15) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: .75rem;
+      color: rgba(255,255,255,.55);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .hero-label::before {
+      content: '';
+      width: 24px; height: 1px;
+      background: var(--sand);
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--white);
+      margin-bottom: 28px;
+      letter-spacing: -.02em;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--sand);
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,.68);
+      max-width: 480px;
+      margin-bottom: 44px;
+      line-height: 1.72;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 56px;
+    }
+
+    .btn-sand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--body);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 28px;
+      border-radius: var(--r);
+      background: var(--sand);
+      color: var(--ocean);
+      transition: background 200ms, transform 150ms, box-shadow 150ms;
+      box-shadow: 0 4px 18px rgba(244,165,68,.4);
+    }
+
+    .btn-sand:hover { background: #F9B55A; transform: translateY(-2px); box-shadow: 0 6px 24px rgba(244,165,68,.5); }
+    .btn-sand svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    .btn-ghost-w {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--body);
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 14px 28px;
+      border-radius: var(--r);
+      border: 1.5px solid rgba(255,255,255,.25);
+      color: rgba(255,255,255,.8);
+      transition: border-color 200ms, background 200ms, color 200ms;
+    }
+
+    .btn-ghost-w:hover { border-color: rgba(255,255,255,.6); background: rgba(255,255,255,.07); color: white; }
+    .btn-ghost-w svg { width: 18px; height: 18px; }
+
+    .hero-trust {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding-top: 36px;
+      border-top: 1px solid rgba(255,255,255,.1);
+      flex-wrap: wrap;
+    }
+
+    .hero-stars {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .star-row { display: flex; gap: 2px; }
+    .star-row svg { width: 16px; height: 16px; fill: var(--sand); }
+    .hero-stars-text { font-family: var(--mono); font-size: .78rem; color: rgba(255,255,255,.55); }
+    .hero-stars-text strong { color: rgba(255,255,255,.85); }
+
+    .hero-divider-v { width: 1px; height: 28px; background: rgba(255,255,255,.12); }
+
+    .open-now {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: .82rem;
+      color: rgba(255,255,255,.6);
+    }
+
+    .pulse-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #4ADE80;
+      animation: pulse-anim 2.4s infinite;
+    }
+
+    @keyframes pulse-anim {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(74,222,128,.4); }
+      50% { opacity: .7; box-shadow: 0 0 0 5px rgba(74,222,128,0); }
+    }
+
+    /* HERO CARD */
+    .hero-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--r-lg);
+      backdrop-filter: blur(20px);
+      overflow: hidden;
+    }
+
+    .hc-header {
+      padding: 24px 28px 18px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .hc-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .hc-title { font-family: var(--display); font-size: 1rem; font-weight: 700; color: white; }
+    .hc-live { display: flex; align-items: center; gap: 6px; font-size: .72rem; color: #4ADE80; font-weight: 600; }
+    .hc-live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #4ADE80; }
+    .hc-sub { font-size: .78rem; color: rgba(255,255,255,.4); }
+
+    .hc-body { padding: 8px 0; }
+
+    .hc-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 28px;
+      border-bottom: 1px solid rgba(255,255,255,.05);
+      transition: background 180ms;
+    }
+
+    .hc-row:last-child { border-bottom: none; }
+    .hc-row:hover { background: rgba(255,255,255,.04); }
+
+    .hc-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .hc-row-text { flex: 1; }
+    .hc-row-text strong { font-size: .88rem; color: rgba(255,255,255,.85); font-weight: 600; display: block; }
+    .hc-row-text span { font-size: .75rem; color: rgba(255,255,255,.38); }
+
+    .hc-check svg { width: 16px; height: 16px; color: #4ADE80; }
+
+    .hc-footer {
+      padding: 16px 28px;
+      background: rgba(244,165,68,.1);
+      border-top: 1px solid rgba(244,165,68,.15);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hc-footer span { font-size: .8rem; color: var(--sand); font-weight: 600; }
+    .hc-footer svg { width: 16px; height: 16px; color: var(--sand); }
+
+    /* ─── WAVE DIVIDER ─── */
+    .wave-divider { display: block; width: 100%; overflow: hidden; line-height: 0; }
+    .wave-divider svg { display: block; width: 100%; }
+
+    /* ─── STATS ─── */
+    .stats-strip {
+      background: var(--ocean);
+      padding: 44px 0;
+    }
+
+    .stats-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+
+    .stat {
+      padding: 20px 24px;
+      border-right: 1px solid rgba(255,255,255,.1);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .stat:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: var(--mono);
+      font-size: clamp(1.8rem, 2.8vw, 2.6rem);
+      font-weight: 500;
+      color: var(--sand);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .stat-label {
+      font-size: clamp(.72rem, 1.1vw, .82rem);
+      color: rgba(255,255,255,.55);
+      line-height: 1.4;
+      max-width: 120px;
+    }
+
+    /* ─── SECTION ─── */
+    .section { padding: 96px 0; }
+    .section.alt { background: var(--cream); }
+
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+
+    .sec-head { margin-bottom: 60px; }
+    .sec-head.center { text-align: center; }
+    .sec-head.center p { max-width: 520px; margin: 14px auto 0; }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--teal);
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-family: var(--display);
+      font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ocean);
+      letter-spacing: -.02em;
+    }
+
+    h2 em { font-style: italic; color: var(--teal); }
+
+    .sec-desc {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-top: 14px;
+    }
+
+    /* ─── SERVICES ─── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .svc-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 32px 28px;
+      box-shadow: var(--sh-sm);
+      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .svc-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      opacity: 0;
+      transition: opacity 220ms;
+    }
+
+    .svc-card:hover { transform: translateY(-5px); box-shadow: var(--sh-lg); border-color: var(--teal-xl); }
+    .svc-card:hover::before { opacity: 1; }
+
+    .svc-card.c1::before { background: linear-gradient(90deg, var(--teal), var(--teal-lt)); }
+    .svc-card.c2::before { background: linear-gradient(90deg, var(--sand), #F9B55A); }
+    .svc-card.c3::before { background: linear-gradient(90deg, #3B82F6, #60A5FA); }
+    .svc-card.c4::before { background: linear-gradient(90deg, #16A34A, #22C55E); }
+    .svc-card.c5::before { background: linear-gradient(90deg, #9333EA, #A855F7); }
+    .svc-card.c6::before { background: linear-gradient(90deg, var(--coral), #F08C73); }
+
+    .svc-icon {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .svc-icon svg { width: 26px; height: 26px; }
+
+    .svc-card h3 {
+      font-family: var(--display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ocean);
+      margin-bottom: 10px;
+    }
+
+    .svc-card p { font-size: .88rem; color: var(--muted); line-height: 1.65; margin-bottom: 20px; }
+
+    .svc-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--mono);
+      font-size: .7rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+
+    .svc-tag svg { width: 10px; height: 10px; }
+
+    .svc-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 16px;
+      background: #25D366;
+      color: white;
+      font-family: var(--body);
+      font-size: .8rem;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 8px;
+      transition: background 180ms, transform 140ms;
+      white-space: nowrap;
+    }
+    .svc-wa:hover { background: #1EBF5A; transform: translateY(-1px); }
+    .svc-wa svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    /* ─── AGENDAMENTO ─── */
+    .agend-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .agend-form {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 8px 40px rgba(11,61,58,.10);
+      border: 1px solid var(--border);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+    .form-group label { font-size: .8rem; font-weight: 700; color: var(--ocean); letter-spacing: .03em; }
+    .form-group input, .form-group select, .form-group textarea {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: var(--body);
+      font-size: .9rem;
+      color: var(--ink);
+      background: var(--parchment);
+      transition: border-color 180ms, box-shadow 180ms;
+      outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(42,157,143,.12);
+    }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .form-submit {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #25D366;
+      color: white;
+      font-family: var(--body);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 16px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: background 180ms, transform 140ms;
+      margin-top: 4px;
+    }
+    .form-submit:hover { background: #1EBF5A; transform: translateY(-1px); }
+    .form-submit svg { width: 20px; height: 20px; }
+    .agend-info { display: flex; flex-direction: column; gap: 28px; }
+    .agend-badge {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .agend-badge-icon {
+      width: 48px; height: 48px;
+      background: var(--teal-xl);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .agend-badge-icon svg { width: 22px; height: 22px; stroke: var(--teal); }
+    .agend-badge h4 { font-family: var(--body); font-weight: 700; color: var(--ocean); margin-bottom: 4px; }
+    .agend-badge p { font-size: .85rem; color: var(--muted); line-height: 1.6; }
+
+    /* ─── BLOG / DICAS ─── */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .blog-card {
+      background: white;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 220ms, transform 200ms;
+    }
+    .blog-card:hover { box-shadow: 0 8px 28px rgba(11,61,58,.12); transform: translateY(-3px); }
+    .blog-thumb {
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+    }
+    .blog-body { padding: 20px 22px 24px; flex: 1; display: flex; flex-direction: column; }
+    .blog-cat {
+      font-family: var(--mono);
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+    .blog-card h3 { font-family: var(--display); font-size: 1rem; font-weight: 700; color: var(--ocean); line-height: 1.4; margin-bottom: 10px; }
+    .blog-card p { font-size: .83rem; color: var(--muted); line-height: 1.65; flex: 1; }
+    .blog-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 16px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--teal);
+    }
+    .blog-link svg { width: 14px; height: 14px; }
+
+    /* ─── WHY ─── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .why-items { display: flex; flex-direction: column; gap: 20px; margin-top: 36px; }
+
+    .why-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      padding: 20px 24px;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-lg);
+      box-shadow: var(--sh-sm);
+      transition: border-color 200ms, box-shadow 200ms;
+    }
+
+    .why-item:hover { border-color: var(--teal-xl); box-shadow: var(--sh-md); }
+
+    .wi-icon {
+      width: 44px; height: 44px;
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .wi-icon svg { width: 20px; height: 20px; color: var(--teal); }
+    .why-item h4 { font-family: var(--display); font-size: .95rem; font-weight: 700; color: var(--ocean); margin-bottom: 5px; }
+    .why-item p { font-size: .86rem; color: var(--muted); line-height: 1.6; }
+
+    .why-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .wv-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--sh-sm);
+      transition: transform 200ms, box-shadow 200ms;
+    }
+
+    .wv-card:hover { transform: translateY(-3px); box-shadow: var(--sh-md); }
+
+    .wv-card.featured {
+      background: var(--ocean);
+      border-color: var(--ocean);
+      grid-column: 1/-1;
+    }
+
+    .wv-num {
+      font-family: var(--mono);
+      font-size: 2.4rem;
+      color: var(--teal);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .wv-card.featured .wv-num { color: var(--sand); font-size: 3rem; }
+    .wv-label { font-size: .8rem; color: var(--muted); line-height: 1.4; }
+    .wv-card.featured .wv-label { color: rgba(255,255,255,.55); }
+
+    /* ─── TEAM ─── */
+    .team-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
+
+    .team-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      box-shadow: var(--sh-sm);
+      transition: transform 220ms, box-shadow 220ms;
+    }
+
+    .team-card:hover { transform: translateY(-5px); box-shadow: var(--sh-md); }
+
+    .team-band { height: 72px; }
+
+    .team-av {
+      width: 68px; height: 68px;
+      border-radius: 50%;
+      border: 3.5px solid var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--white);
+      margin: -34px auto 0;
+      box-shadow: var(--sh-sm);
+    }
+
+    .team-body { padding: 14px 20px 24px; text-align: center; }
+
+    .team-body h3 {
+      font-family: var(--display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ocean);
+      margin-bottom: 4px;
+    }
+
+    .team-role {
+      font-family: var(--mono);
+      font-size: .7rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+
+    .team-body p { font-size: .82rem; color: var(--muted); line-height: 1.55; }
+
+    /* ─── REVIEWS ─── */
+    .rating-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 40px 44px;
+      box-shadow: var(--sh-sm);
+      display: flex;
+      gap: 48px;
+      align-items: flex-start;
+      margin-bottom: 32px;
+    }
+
+    .rating-big { flex-shrink: 0; text-align: center; }
+
+    .rating-number {
+      font-family: var(--mono);
+      font-size: 5.5rem;
+      font-weight: 500;
+      color: var(--ocean);
+      line-height: 1;
+    }
+
+    .stars-row { display: flex; gap: 3px; justify-content: center; margin: 8px 0 6px; }
+    .stars-row svg { width: 20px; height: 20px; fill: var(--sand); }
+    .rating-count { font-size: .8rem; color: var(--faint); font-family: var(--mono); }
+
+    .rating-bars-wrap { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+
+    .bar-r { display: flex; align-items: center; gap: 12px; }
+    .bar-r-lbl { font-family: var(--mono); font-size: .78rem; color: var(--faint); width: 10px; text-align: right; }
+    .bar-track { flex: 1; height: 7px; background: var(--cream); border-radius: 100px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--teal), var(--teal-lt)); border-radius: 100px; }
+    .bar-pct { font-family: var(--mono); font-size: .72rem; color: var(--faint); width: 32px; text-align: right; }
+
+    .rating-quotes { flex: 1; display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+
+    .rq-item {
+      padding: 12px 16px;
+      background: var(--cream);
+      border-left: 3px solid var(--teal);
+      border-radius: 0 8px 8px 0;
+      font-size: .84rem;
+      color: var(--muted);
+      font-style: italic;
+      line-height: 1.55;
+    }
+
+    .reviews-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+
+    .review-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 28px 24px;
+      box-shadow: var(--sh-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: transform 200ms, box-shadow 200ms;
+    }
+
+    .review-card:hover { transform: translateY(-4px); box-shadow: var(--sh-md); }
+
+    .rv-top { display: flex; align-items: center; justify-content: space-between; }
+    .rv-stars { display: flex; gap: 2px; }
+    .rv-stars svg { width: 14px; height: 14px; fill: var(--sand); }
+    .rv-date { font-family: var(--mono); font-size: .7rem; color: var(--faint); }
+
+    .rv-quote {
+      font-family: var(--display);
+      font-size: 3rem;
+      color: var(--teal-xl);
+      line-height: .8;
+    }
+
+    .rv-text { font-size: .89rem; color: var(--muted); line-height: 1.65; flex: 1; }
+
+    .rv-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .rv-av {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--display);
+      font-size: .88rem;
+      font-weight: 700;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .rv-name { font-size: .88rem; font-weight: 600; color: var(--ocean); }
+    .rv-meta { font-size: .74rem; color: var(--faint); font-family: var(--mono); }
+
+    /* ─── FAQ ─── */
+    .faq-wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+
+    .faq-item {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      box-shadow: var(--sh-sm);
+    }
+
+    .faq-q {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--display);
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--ocean);
+      transition: background 180ms;
+    }
+
+    .faq-q:hover { background: var(--cream); }
+    .faq-q[aria-expanded="true"] { color: var(--teal); }
+
+    .faq-chevron {
+      width: 20px; height: 20px;
+      color: var(--faint);
+      flex-shrink: 0;
+      transition: transform 250ms;
+    }
+
+    .faq-q[aria-expanded="true"] .faq-chevron { transform: rotate(180deg); color: var(--teal); }
+
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 320ms ease, padding 320ms ease;
+    }
+
+    .faq-body.open { max-height: 200px; padding-bottom: 20px; }
+    .faq-body p { padding: 0 24px; font-size: .9rem; color: var(--muted); line-height: 1.68; }
+
+    /* ─── CTA ─── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--ocean) 0%, #0F5249 60%, #1A6B5D 100%);
+      padding: 96px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: -60%; right: -10%;
+      width: 60%; height: 180%;
+      background: radial-gradient(ellipse, rgba(244,165,68,.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .cta-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 28px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-inner .eyebrow { color: rgba(255,255,255,.45); }
+    .cta-inner h2 { color: var(--white); margin-bottom: 16px; }
+    .cta-inner p { color: rgba(255,255,255,.65); font-size: 1.05rem; margin-bottom: 44px; line-height: 1.7; }
+
+    .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    .cta-perks {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      margin-top: 44px;
+      flex-wrap: wrap;
+    }
+
+    .cta-perk {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: .84rem;
+      color: rgba(255,255,255,.55);
+    }
+
+    .cta-perk svg { width: 15px; height: 15px; color: var(--teal-lt); }
+
+    /* ─── CONTACT ─── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      box-shadow: var(--sh-lg);
+    }
+
+    .contact-info { padding: 52px 44px; }
+
+    .contact-info h3 {
+      font-family: var(--display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--ocean);
+      margin-bottom: 8px;
+    }
+
+    .contact-info > p { font-size: .9rem; color: var(--muted); margin-bottom: 28px; }
+
+    .open-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #F0FDF4;
+      border: 1.5px solid #86EFAC;
+      border-radius: 100px;
+      padding: 6px 14px;
+      font-family: var(--mono);
+      font-size: .75rem;
+      color: #16A34A;
+      font-weight: 500;
+      margin-bottom: 32px;
+    }
+
+    .ci-list { display: flex; flex-direction: column; gap: 20px; }
+
+    .ci-row {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .ci-ico {
+      width: 40px; height: 40px;
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ci-ico svg { width: 18px; height: 18px; color: var(--teal); }
+
+    .ci-txt strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: .68rem;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--faint);
+      margin-bottom: 3px;
+    }
+
+    .ci-txt span, .ci-txt a {
+      font-size: .9rem;
+      color: var(--ink);
+      display: block;
+      line-height: 1.5;
+    }
+
+    .ci-txt a:hover { color: var(--teal); }
+
+    .contact-divider { margin: 28px 0; height: 1px; background: var(--border); }
+
+    .social-links { display: flex; gap: 10px; }
+
+    .soc-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--white);
+      cursor: pointer;
+      transition: border-color 180ms, color 180ms, background 180ms;
+    }
+
+    .soc-btn:hover { border-color: var(--teal); color: var(--teal); background: var(--cream); }
+    .soc-btn svg { width: 15px; height: 15px; }
+
+    .map-side { min-height: 480px; background: var(--cream); position: relative; }
+    .map-side iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; display: block; }
+
+    /* ─── GALLERY ─── */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: 240px 200px;
+      gap: 14px;
+    }
+
+    .gallery-item {
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .gallery-item:first-child {
+      grid-row: 1 / 3;
+    }
+
+    .gallery-bg {
+      width: 100%; height: 100%;
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+      transition: transform 300ms ease;
+    }
+
+    .gallery-img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 300ms ease;
+    }
+
+    .gallery-item:hover .gallery-img { transform: scale(1.04); }
+    .gallery-item:hover .gallery-bg { transform: scale(1.04); }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11,61,58,.55) 0%, transparent 50%);
+      display: flex;
+      align-items: flex-end;
+      padding: 18px;
+      pointer-events: none;
+    }
+
+    .gallery-label {
+      background: rgba(11,61,58,.75);
+      backdrop-filter: blur(6px);
+      color: white;
+      font-size: .78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 100px;
+      letter-spacing: .04em;
+    }
+
+    /* ─── CONTACT TABS ─── */
+    .contact-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .ctab {
+      flex: 1;
+      padding: 10px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: var(--cream);
+      font-family: var(--body);
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 180ms;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .ctab svg { width: 15px; height: 15px; }
+    .ctab:hover { border-color: var(--teal); color: var(--teal); }
+    .ctab.active { background: var(--ocean); border-color: var(--ocean); color: white; }
+
+    .ctab-panel { display: none; }
+    .ctab-panel.active { display: block; }
+
+    .map-inline {
+      width: 100%; height: 340px;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+    }
+
+    .map-inline iframe { width: 100%; height: 100%; border: none; display: block; }
+
+    .directions-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 11px 20px;
+      background: var(--ocean);
+      color: white;
+      border-radius: 8px;
+      font-size: .88rem;
+      font-weight: 700;
+      transition: background 180ms, transform 150ms;
+      width: fit-content;
+    }
+
+    .directions-btn:hover { background: var(--teal); transform: translateY(-1px); }
+    .directions-btn svg { width: 16px; height: 16px; }
+
+    /* ─── WHATSAPP FLOAT ─── */
+    .wa-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .wa-bubble {
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--ocean);
+      box-shadow: var(--sh-md);
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateX(10px);
+      transition: opacity 300ms, transform 300ms;
+      pointer-events: none;
+    }
+
+    .wa-float:hover .wa-bubble { opacity: 1; transform: translateX(0); }
+
+    .wa-btn {
+      width: 58px; height: 58px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,.4);
+      transition: transform 200ms, box-shadow 200ms;
+      flex-shrink: 0;
+      animation: wa-pop 3s ease-in-out infinite;
+    }
+
+    .wa-btn:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,.55); }
+    .wa-btn svg { width: 30px; height: 30px; color: white; }
+
+    @keyframes wa-pop {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,.4); }
+      50% { box-shadow: 0 4px 28px rgba(37,211,102,.65), 0 0 0 8px rgba(37,211,102,.08); }
+    }
+
+    /* ─── COLOR OVERRIDES ─── */
+    .bg-sand { background: #FEF6EA; }
+    .bg-teal-light { background: #E8F7F5; }
+    .bg-coral-light { background: #FDF3F0; }
+    .bg-ocean-light { background: #EBF4F3; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--ocean);
+      color: rgba(255,255,255,.5);
+      padding: 60px 0 32px;
+    }
+
+    .footer-grid {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 56px;
+      margin-bottom: 52px;
+    }
+
+    .footer-brand { margin-bottom: 16px; }
+    .footer-brand-name { font-family: var(--display); font-size: 1.1rem; color: var(--white); font-weight: 700; }
+    .footer-brand-tag { font-size: .78rem; color: rgba(255,255,255,.35); margin-top: 3px; font-family: var(--mono); }
+    .footer-desc { font-size: .85rem; line-height: 1.7; max-width: 260px; margin-top: 14px; }
+
+    .footer-col h4 { font-family: var(--mono); font-size: .68rem; text-transform: uppercase; letter-spacing: .12em; color: rgba(255,255,255,.35); margin-bottom: 18px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul a { font-size: .85rem; color: rgba(255,255,255,.45); transition: color 180ms; }
+    .footer-col ul a:hover { color: var(--teal-lt); }
+
+    .footer-bottom {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 24px 28px 0;
+      border-top: 1px solid rgba(255,255,255,.08);
+      display: flex;
+      justify-content: space-between;
+      font-size: .78rem;
+      font-family: var(--mono);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-card { display: none; }
+      .team-grid { grid-template-columns: repeat(2,1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid > div:first-child { grid-column: 1/-1; }
+    }
+
+    @media (max-width: 768px) {
+      nav ul, .nav-phone { display: none; }
+      .hamburger { display: flex; }
+      .stats-inner { grid-template-columns: repeat(2,1fr); gap: 0; }
+      .stat { padding: 24px; }
+      .stat:nth-child(2) { border-right: none; }
+      .stat:nth-child(3) { border-top: 1px solid rgba(255,255,255,.1); }
+      .stat:nth-child(4) { border-top: 1px solid rgba(255,255,255,.1); border-right: none; }
+      .services-grid { grid-template-columns: 1fr; }
+      .agend-wrap { grid-template-columns: 1fr; }
+      .agend-form { padding: 28px 20px; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .why-grid { grid-template-columns: 1fr; }
+      .why-visual { display: none; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .rating-card { flex-direction: column; gap: 24px; padding: 28px 20px; }
+      .rating-bars-wrap { display: none; }
+      .rating-quotes { gap: 10px; }
+      .rq-item { font-size: .82rem; }
+      .rating-quotes { display: none; }
+      .faq-wrap { max-width: 100%; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-item:first-child { grid-row: auto; }
+      .gallery-item { min-height: 160px; }
+      .blog-grid { grid-template-columns: 1fr; }
+      .sec-head h2 { font-size: 1.6rem; }
+      .svc-wa { font-size: .78rem; padding: 8px 14px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero { padding: 130px 20px 96px; }
+      h1 { font-size: 2.4rem; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions a { width: 100%; justify-content: center; }
+      .team-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="brand" aria-label="Clínica Veterinária Melhores Amigos">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJYAAACWCAIAAACzY+a1AAAQAElEQVR4AdS7B4AlRbU+XlUdb5wcdmdzhEVgl8wSBMmiSBRR1Kc+MaAICChZEclBgoAExQiSMwiS47LAwrI55zB55sZOVf+v75ntbe7MrKC89/6/9tsz3/nqVHV15e6L4rbKdfvtt991111/+MMf/vjHP/75z3/+y1/+ck/l+vvf/37//fc/+OCDDz/88COPPPLoo48+8cQTTz755FNPPfXMM8/84x//eO655/75z38+//zzL1aul19++ZVXXnnttddef/31N954480333y7cs2ePfudd955991333vvvTlz5rz//vtkP/jgg7lz53744Yfz5s2bP3/+ggULFlWuxZVryZIlS5cuXbblWr7lWrHlWrly5aphrtXDXMgyJKjILXdYvuWey5YsWVKpy2LUa+HChaghgKoC8+bNQ83nzp2Lp6AnwkO99957eEwAj4xHnzVr1luV67XXXnv11VfROGgiNBVa7J+VCw0IoCWffvppNOzjjz/+2GOPoZ3R4A899BBa/r777rv33nv/+te/olPQNXfffTe66fe///2dd96JXkPvCcYYr1yscoFW/oYmzuGTO5wdHIBIAHoEuAQoILAEcAK5ZKsUuJEeJ9CHBMUMtkMGQ6TIwQR6XCQeWRAAMXGQAgtU6ZECAiCVbETiLvG4RdhghF0YqVE0yHBAMJIGW4gESor4YDeuRGEgVTpcINKJRy4RiMMBAUNi2/FIpVwRIZdslQiXQKmwcMmCEODGATHugkMBiESWCHQCubBDQgyp/ieiEFvLjPN4mahZ3KUwspRENh4DHokRIRHuxweyDAcUQkkRITeyVENyh4uh1CobBcdLqIqJ3Ci4SoEOkAgSYWtzU1qVpVuSRVJEwFEELCHOSamyQwZQaWSr4iOXMpKFGBHwbQORQ2K4XAgenBQXP049UUI8C9wI8exxHgXEyXCFIGZw0ke6kJJhAUQT6H5kSYmnggPQ4wFxjiQKIAs3jqpIcqPIiMSzEI+SQIYEhf0bFqVRrojApYqBAHEOF6BIsnAjQCFEynCEwsgOFxPpCIs4yL/eCykDWWQgErcQAVJAgG1wJAGIGRJREghAMURgAShkiYB/WkCBAEqDBSICDlS5UACIBHACXBBYAvi/xHCRpJNFISCwEcglOzALyYksEWQgEtk4GcwRD0R6nEMkkAgeEXCAXLLkxnlcievgwwFZhsS245FKueIEHIjrVS4lwZIOS4ASB0S4VRYuAH0woAOkRyTukohVYWhQaNwiA0DRmqYRiWwUiRjwyIJEMSDkwgJwI0Supmm6rsMiiSwloUwAnCyRiMP9+EAugopdUXbcN+IgFAkLDoAQEEbVIwuXQDGRBRkOiEcSlQYCNwLKhIIk2EgkQiJ0QihCAuDHLVyAFM45OACXUMXJHWwHB5MCi2AAJELkRuQTJUXBH4dEt4gIcsU5XICUuIUIkAISgRSyEInAAnAJxOOWdFgSQQBwAGQwoBOiJLjg1QsppAgUEXehAKSAABEHITeyIEBch0uACBAnSy5sBOgRB4ncKgL3EwFFAcgCW4VIrCJxlzgsgOxkIwIXgBsBLiGugEMkGyfEIx1uHNAJkQgXfOA4A0Y+yDaAGCAKiPMhRQqI2ygMBDoBPEKkVJEqF/Gk/NuWSoAFokIiHifgBIQRiWyVUuUOFwZ9cGRciThIBOQikEIcdmAWgg0GQuNilRtPGsyHDCaR7OAscSWKiQilwgXAYYGIgH9MIAtAwXES51EqRAAuLCHOSamynygAwUBUwnA8ChhMkGXYLkTa4AxxJR5AHBaIYoiTrRIjlwhiCHCHI6TDUgwsQC7IxweyAIiHBSJCnFyyUADwwYAOxPUql5IgEuCCwBLifDgF+uAwiBGi1IEuJB82AoVGLgiUyBIhhThZKECckzucMqQOkRDlJRd2sALxEyEqYTCJlxOlQow4CEBKROACkUsECgAeBxQgUiJOJLIgAIURiSwIgKS4/cheSAkUAQ6ARyCXLEQQAnGycYU4LJIAkAiRGxFKIpcsKWRJIQslIuD/BgZnjysRjwhuAQ6AAFUkcpFEgEIgN7JVItwoCYTcuK0SyY0HEP/ILIQERKHE4RLgAuB4m4IFB/BeQhYEbzMACJRtA9kpsioYOjLCAkRgAbhRZJyAI+kTQVYuPAIQz4i7RECxBFQSYQQKRgwILBCRKBgEWWABBJAFQWQEuBEQEIHEKAzlAJRKSbBIpZdm4qgYlI/MQkqAJSCZCFm4BLhEyJJLlhTYyI0IxAhxMc6HDIjET4XgdkNiuMIRXJUUKRFBAHGycIHhOCUhFQAHIgIOVLlQtgEEf2QWVoUiOa7AJUAkQpZchj9bAB2UbETgRoAIwIUFIgIORG5EIA4HxHwiDFfONnSUT6lxQhyWgAAQWAAEAAFAgIiAA3AJ4AA4bAS4ESCCww4HpFbPwuFCSUcGgHiVjevgBIoBByELEgFKBIjgsAAIECcRh/5/gqgCEUE1iMMSSBnMSYFFAAG8CtChkAUZjG0kDczCwXmgVGWLu+AREEmIFBAosABIBHIjS4RSicMSIFYRcv9zi5KHxHAlI5iS4gQ8AlIjTqRKqXIphiySgIiDRC44EHeJk0VShGG7cHBolGcwQTAAnWxE4AJwI0QuEVgCAkBgCeAAOCwQEfAqIOkToSr7x3GpfESCwBLAI0CJeBWJkiJSFQB3G0lIBaIAIrBxDHQhJAoFIcAFiJMlN7IgBKSCwAIRAQfgAiAASARyIwsCIBU2QuRGJEr6PyRVlYFLQJVAYAEQAAQAASJCHC4B7mBQElmkgsBuAx/ZC6NoEEI8JxS4kQUhDClSElkEAMTJVrkkDmk/fuSQ2QeLKHBIDI6sUpCLFCJkSYElFxaAS4hzUmAhAkRgBwOpEZAKDrsNDHQhRUTRIHgjgR0M6BEoFXlB6B0FHIBLMREhN7LQq4BcKAGIdCgAFAJekghVhSDmUwEVW3V3lBzXwSkABLVCKlmI4LBxICZyiVMMLICkKgs3DiqZFAQDKATAay3EyA0J/kECIgJOGKyQvm0bzxXn8Vykkx2sx5X/F3n8uQbzuIKni1wiZKEPBwqAjRDOQnKQhwhZuFWADoUsCFDF4QKkgwDEYSOQCHcbBKn/Vxhcq23XZLj4SEf2OIcLQCGAE+CCRBYEgAIQIQsXiHO4A8cZqAB8siAEuBGggJMlEuekwBKQBIDHLec8ckEACqgiEAcDMf+jwB2p/MGE9Co7OIwUshQ8HKdUWAQMBumwAFIjSyRSQAgDXThcMvQIyBBxkLgLTiCdOFkoADhsBLgEUsCrCLn/yxbVAHBTsnECPhgIA6CTjQi5kQUBKBUEAI8AdzCQSiJIBCjgsFUIF1JKIBslwwXgRpZIXCEOnQCXAJcIWbgEcmHJJUsuLEDK/62lapD9ODWhSLKIJxK3EAFSQABwQsRBIkRJUIiTrXJJhB2YhWBAFEQEFoh0cAIpEScXlgAdJLIRIRFuHINFKEMinut/gtNN4yUPVradWhUPN4qPeEQoKXJBqkABcYsAciNC7sAsJCdKiwjpQ1rEKM6CCpgINzmEccUE47BIhcsinQ8EhCJDROhyHlrGBlxWuVAmUKFDG6QCSAvvohgseIQqN9JBkASAIDsBHIAIgJAIy/lAxSB+HHA+bDznW5M4DznnoY2K5ZUrcuMEKXGXeCQSgRW60DQuCPCBKBRvIQSuiQiGpfvSs20zUL4wNYd5dl0q0BnXmOBKZxUI9Ao6UymhkFEIwWNXVD4IyVuJ4IFSgGQKIloTGIiRSuNhNZDqSxkoyRXuxTWuNNxOY4pD9bgKDF2geqlUIgg833M4k17g+r4rGLIEKFCycOTB4hboPMEYIKWsFKsCpQbfXWx5hIggr1JhJeMEnGpLFsGApmmRBUESWRDEE8CrQDGwERAAHo+HG4qQ8Ae2CkOKiPF9Hzk9zzNsK+eWUjXZ19980/HcsC0U0xhHDEFW6HDlUMxgi9YEUFpVkqZpQRDgvqauW5YFjm6xkwlfSR+6DAKmEKME93y/5JRzuRw0U9MB/EyqmwZdKBa9CEuI7hUX+UDXMElBw9jo0SISBVYpcXcwjytRCYPJkGEQ8QjVwVBJigi5ZNF26EJfBq4MktnMy2+8Nv/DD+vSWU1hLHN0G7WFQGZe6cNKNs6H5pXErQZtp0sGiC1DgWNVrmTNFwuaoScsGz0mXQ8BPpMdub5A475gPlOojxv4ngx8rlANrgnTNA0mAs8HpJQuk44KcDNUFTcCASTD9P1IVwmoHxuo3uBYEsnGU+MKOIBUsiCDMVwSdCCKH6gwpAhIA4etAkSASYWmkYJLwRYuXXLv3/++z94zmR+gUYQKmwPzAC1I4ziMZyyyRNjwFwpBomBhp4GDwIbgPJVKlUolz3Etw8Tij1mFBSBRl0021pl1GSOTtGszqcY6uyaDTs2XEepyIXTLxIADmCawbWPKhqUpJlgI3AuQ+LcF0Clgi/Cv/9JDwQKIJgsCgBOIV1m4ESiMLMQqErmUBEuADkKzhYNFoITIghAQgMfTsXVyzix9fWf7pVdefsABB0zfaWenWMISilI4h2Fsy9RhDDRUOA8tY9Uu++iFGaw4R1tD5pxjuhiK6wzFMVNH1xlJ2+ZKoS81wyh4zhtz3vnxeWef9csLf33jdX968O+vvDNrXU+HSNkNba1aOuEbIueV8245EExgHWbK8zFFGYoVkuFZANwIwH1hBQtF9vEuVA+g2G2QqgC4UXDE40okxgk4gDAAhEAcFtUOFTD8IRuRyIUCwMWjYl/BYuUwefUN148aMfLYo76E/jMMAwFoajQKhWEuaowDUMIkFiZyHnYk56Flw1y4BcBEGCNYaCnQwxqoC8fzCoUClgHbtl994/Uf/+S0x5544tEnH//T3/7yi0t/9Z0ffu+UH/3wsmuu+utD96/r3Jxnvl6XseqzUvBcsSA9P5vJCBb2E1lWucLbVQiZqMJwEQa7DXA+UEPOBwiCOQ85r1yRSwQaCAACECELlwAXAIcFiJAlFxwgDivIASNCFi6BXLJQQEquY6aTf73/7+s3bvj+d09J6ma+tw9diJEOIAbLKRZSEICaA7nACXFOStyiNdHcAAh0WAAu1sZi4HlK4lSq2xZOjMVicdrU7X5xwUU3X3v9b6+/4dorrz7z9DP23mef7v6+ex+4/7xLLj7mG18961cX3ffck6t7O0TSQq8HjusVSlQlFB7vHtwFCpIA6AAIAHE4RA9SRSKXMkZuRKDHOdzBiAKIkEVYRMAjoLYRH5pQNrKSMS1pL1+7+tkXnt9///3Hjxojy+FZ1HVdNPTWngtXvnCw86GLZFTaMInhhook9FbAGV4FHJ15Gmvv7S76uE2AkwuyB57X1tRy/BeO+sKhhx+872c/f9AhP/ru9357zfV33XzrBT8954QvHTO6re3NWW+de/GFv7zysnc//MDOplP1tWXPRZnUYbgFAA6A/BtAxYse1gAAEABJREFUNapyDVYoYDidUqvsxwyOwkT0coOCoAIidiEV4xfHOZzX0U+6aaAt7vrzH4vl0pe+eFTWTuL8bujhbsUEx+Ip8ZoWTmxeMShsaNC9cB9KjojGhaHxwHd95fss8BOC1dqrejb9/qG/fe0731i0aqlI6IHyNUNoGB2O07NhY8/G9kJ3r9ub87r6jYK7fWPbN444+oozz3vyL/e98MTTF59/wauvv/61//7WPU88HKTtoi2wOzJdK7subi1E+PggGJqo0raBMAJyAfFg6FUuFMR8HCAjgsmCRFnAq4AkKJoWvmUiHp0CgGxrFqL/kAdxsAiF1Uxj2brVy9avmTxxUlNtfSlfQP9hW0IMpiCA+YWzKNZSAPHgyPiJUMjlU3ZCKmVkU3NXLr3x7jvOvOi8G2+/DRswlmtTN4IgCG8XBCJQNYmUxYSphCm5GTDTU4YfQvPlmmUrXnvx5YM/d9Ctt9666+67XXDJL0477+xc4GZbGn08tOCO52FQWpaF0oSA9Imq+SkHo60GlzikiDDoEeAKOPgDRAScgC4EQZPBIhXPyXXt9fdmr2vftMv06bXpDNoApxtMCU1UmoBzLEoAV0wwTBPk+8TAiaOnpydVXzNnyYLLfvubW/9y94eLF2LnO/nEkya1jWFewCs9yFAhLZxDuDt60VYCZ1eMG9TZVxKYMGXyw489+uSTTx60x4HnnHnWjJ2nP/XM0xf/+lfL16/hSUuzTF+G74goxpcYMB8ZbPIT1/oTZMAdo2hwIO4OySMRJB4PFxD4BxUAASICjuaAC0tc07Sy586a867SxZRJk4UMXxDRrxDRkWg+dBomIrKAAMjFxMDfkH+8f7hdKpvJ++51t/329Tnv9BXz06ZNu/ryK7598jfq01mcR/BeGDDlc4V3PrzLc9RACNwUxUMPocIu1HUDXwP+8Ic/LF6zaK8d9/jFRRdj837mySf+cO9f+0oFkTA1Q8ceUS6XcUeJizEMPhRC/QcOwP0UgUoCVCAIQJwsuXELHW4EcmGrEHZhJCEaHBbAg8GifWAhwtV1vaura+W6NXinbmhowJc2dGog6ZGZYJVXCB72Gd4l0KNMhBx5PxHQmAFns+bOeW/xfG4bI0aO/PqJJx1/xBdTUrg9Oeb6OFyiQNwX6yG3DBxW8akGHAgEQ9eiFzGt1nds2m7atA2bNv7zhee78p3TJk394Snf23WvvR564rEX33odh1vDsvB0+HCjsCYLgTL/R8H51tbg/COcVy7cHX8jGyfgAKUSAY8giFFCZEHQZ0gCQc/BwsVWtHb9ulK5jC+TiVQSz+/5vhf4ZuWLJSoVrp+KCVb5zCYghKsd8n4i4KYY/m+88za+hwWum8lkvnTEkbmOrnJ/3tax8+qoAAoUhu64rh8EYZ8Jhl5HrnA15Dy8K+f1jQ11TQ0lz33ltdeKuXyut3fPabse88Wjuvp6H37y8YJTxhc41/fo6cii2LAQPjAd4f5PgHOOYjnfauECnIcKCMArV0Qq3kAqOPQ4BDnxBOLoM3QSOD0eJge6cM2aNUEQYP3BGqQ4xxEDAShB0zQQ3CScfPCxKcL+W8jn8831zULX+rs6M3V1+Bza296Z0q26dDaRSEDHoMEkwxbIlAp8XwUyhKLu42EdeHiheh093am6mtUb1uGTdymX54G722d2rq+vX7RimSt9VB4PhWfEA6pK9nh9FQqK+58GD6vFt5bL+QDnfIDgJpxv5XCrwPkQqQNdiBoDnA9ECMbxLRQWEwsfJPGE2POloeHlzJE++g99FiiJ5wdxHAfnOnQewPlACdG9UWzEt0EQBiAA30I7ejr22G335rZRCdvu7OxcvXZNpr62pHxMICySyWRSBgGWcQwp3JdL/MqkGDZhZGaM84H1vDfXt2bjem6bPbmeQjHXNrI1n+vDCp9NpjCbUXMMBWyH6EWUg7dMwcKL6gCGByeAfypAxaJy4pzEuBLnlEq2SicXVjCseIKHVQepxPJwMWQJy1KejzOL5zi60IRl9PrlTYU+aekb2jfhyfGjAQskisAoxkdLKOhpskxVymNI5FL6kgVMqMrMlBgaAG4og/DHPM9zMJfCVte5FMpVHr7+oBZ77bLblFFj+9q7cNx48vnncOt+6eJDNpZujXFdceYHOKbidoJpOtMMnJXxLYBrXMATuHzl9+R6PeUV3bKUgVIyVZv9cNG8XEdnW21jxkqg2kEQ4EMPng7jFU+N+0aAqykGgERinITPxjluVEUGuxQT5UVAFVeVKxLhgSMMACFAJEAkQAeBpcEHMgDBuKhQZOCoItYniX8MOwd2HUdh2VJK8JWrV7muiyYAMCHwaoifD/HWiGdCbuQFQAC0FJ4BBOA8nKOchxYiNtFUKmUlbM45ykF/MM7rGsODkim0/zrpZKyiY0aNxu9Zq9s3KtvoKeZRLG6XTCSSNpbVBLhQQkOfKiWRWRO+RLdII2mvWL2q4JY9FoyZOL5+RJPU+TuLPvjr/ffmenr3230vjD8VSNQBU7BcLKELUT0ChgcRdB5A/FOxnIcPTkVxPjRHKufDJiF1MDAfQpHzMBvnA5ZzzB7JkCh4gMYRHE+LODQ0LPji5cuUjtbj2BexmmmahixoQyQBiA6hCei2aQnGfdfDfEKLI4aANMwAx8NIcJVS2NtMwwA2bdqEyHxP3+4zdvnaCScuW7QYr4kvv/xybW2dmbStdBIl4xaYggYTNqYfKsTQBQonGtBAKZdJT+c4di5bvjRwyvWtzcvaN177xzv++6enzVu+ZPsdph104IFcKqEY7ou6hVYI5B2MqDsHJ/17SthKW3ISH2wpHToAHrdwByOsOsZaBIqQjAVKMSHwDNgFIaIgoZgmhK5pirElK5djRmJqojWRhDOI47rYXdArTHD0HAAdxeIogXGRxnRLpRCMXuSasJOJsuuAQ8E0HQiWChNR2GZtM06TzdB/9IMfTpowUWP8sSceX7dxPepTdhzcAhVwHcfzPMTjLoGUSuAmDGuzjjoL3t3X+9zLL2rZtF5Xu6m789fXXX3T7bdtaN+EGf/9U743cfyEfC6ncYGBhUKwuWJTxDMCEqOBhSdSPDgA5dMC6hkVFedDikMGUCSSqiDiPoI0zvEYIOEDiJBTAIaqzkTGTqK5fSUXLFuyYt0aM5lwfA+//mBiuXi/CNewMDdaOUB3+OGhA53keh7eBKSUWLXwldV13e7ubujoJGHo2B6x/xXKJRSFd7uG1pErOze9Ovet62684S/3/O173/seKvPBBx+8+/6cdDaDYyTCPM8Ll25dxyAIb403C40JJvFbhMFRQa29p6u/WMJbo5aw1q5bu3jlcuwCY9rGXnrRL484+FAhVVB2USzqIKVENZTCqIDwEeBJgLAdPiL/+w5aEpkjCwKQQqSKk0sWAQS4VRDwo1oiCJWGZYJH4JqAgp3D0LT6bA2XeF61YdOGt99/z86kNMsUlpGuq6kd0ZxqrjfrMippeqZwdFbSFWA11rCUVeRBP359DcIfCvCVOdw1dc0J/IJTRrfhnJJoqJV2eGL67T13XfXbG8485+y7rr/+gXv+vtPU7fFdBqPnofsf6Ovrw2siWhw9h44SAouxJrlE9TDdtyA8oIJj9vv92A2dRCqdMMwdJkw+8/unnnjosVqgnFLZ1A0mpWWYKAcnahSIRsCzwwIRAWef0oVKoqS4hQuQAgJUcXLJIjUOiBEEugoVBSDFg9SW6ShwMc68wOQaegqLFTqV2Sa+tG3u6ZK60NOJRWtWvv7Bu/f+44lLbrruW2ed9qVTvnnCj757yoXnnHX1pXc//cjry+blTJYe3ZJubRSZBD5uGakEYNdlM031PJNY1df58CvPnX3Npcd//1uX3nDt08/+o1AofOHLJ5794580pmtO/fZ3TzzqmHnvvb9o3nwWSFQHGzAWT8d1UROFfdTQOHQZfvDDBPU9b2RTS30i3dLUOqahpbSpc/cpO174o58e/dlDS31dhZ4+PIhloAuRFRu6wKrAhrpUuDYPlfCfafF2HsxJIRvdJ3JBCFESiEBFFQ8rq/jWPQCc81AMI0Q4C5mUmhDpRBLPrel6XUPD0lUrFixZ3FvIFV3n6eefO+Pn51x5/bX3P/7IWx/OWbxu1cI1K2YvmPvS7Dd/+Zurz7jkwh+ef/b511x298P3vTTn7TkrFn+waumsJfP+OfuNOx+855xf/+I7Z/zonMsveeTl59Z1d2C1rElnvnr8l6+99PLvHHtySzLr9+bPP+Osow8/EodXGQTlQhELMiqGtRqnUhDLCPsDxLBMx8N7h99W13rD5VeVNnWtfvWtQ/f+7GVnnzdzh+lppvt9JZNj8CQUupxxdB4mHDJiZsPGQTraIS5+ipzzgeZFmZxv5YNdKATOPxJGIqwIlMLWhRqDqMqWAAtghcGD4SGZVNj2DU2XfjBxwgQMfCyDeMX2guDtt99ua2vDJ5snnngC59LJkycfdNBBxx59zDFHfemAAw6YOG48Zoxum3mvPG/l0nueevSC66/41jk/+coZP/jq2T868fTvf/eCsy644aq/Pv3I4k1rtWzSyqY97GqOf9EZZ//0v3+QCkRu0yaj5Ns+q9Gs8844a8rY8cr1E5ZdLpVQPRReLBaxsZVyBcswvCDAl89sfa2dSHV0bN5jux3vvOL6i86++Myvn7LdiPGs4Mm8mzQsLKqlQpFXjqMYClKGeyEs2gKADoD82+CVi7JXaNjuICrWtuAAYmCRBAIbocqt0pFahXAWQqLhRhZLKxRskioIdGw3nJvoTF3v7e1taW0dMaoN/Yr1yi2XmxsbC/258aPHXHzu+XfcfMsNV1596XkXnn/6WReecfYV519865XX/fmW22fuvOuYlpFCMWQxEnayoZan7TzzsaiytK2lE5mGepwJ/bKjB6qlpv76S684bN8DUkxXhbLhKzNgquQW+3I4B6MQtAeA6sGirQGMMPQlxh/GUKBkvliEkjJtv6/wud32/u6JJ8+YMNXrL3iFksGFpenIAqAEAh6ZgEFMClk8PpFP16I/Pt0CUdpHqoob4HnwhCAApp2haWEQGknXyq6Tqa1JJJOO53plB6fTHaZspxwvrVuf22ufUdmGBmEnioHeUzR7SrUlNsbITK1tveXiyy/84enHfvbQ8Q2tfh6bUTeOD6ZpdvV0oxswLfxcsXf1hmygfesLx/39ljv3m75bjZV0i+F/EqcJgWrYtp3NZlGNKiA7FPQcxlyxXPIlfrQQqDBXCidgXg5U0UsxUw+ExnUrkXJ96XgBHhhARgAPCxsHkghhIygGG0/9TzjnVN+wDM638tD/z/4JwTiAunIelguCAkMrFeccfYfJHiiFZaq2rm5zR/umjnYDm6Fku+6w0+Sx4zXJ3EKpv7M7wTQ74Jg3VsBsyVNSYCZhAQz6CvvvuOtlP7vgLzf/7vKfX3jsQYdPaRlVK6wabqZ8rhfcMTWNPzz5W3++4dYz/+6tbZ8AABAASURBVPsHbdkGdHO+tw+HJvSNFNxxXcxDrN6oFUHRny0WnadpGk6qEMqugyURAM+k0lgwS4WC53mqss3jiwEeB0lxUFJcAQ8fH3/+Z4BWRcFxC/c/AbqQCcbwOgiLcgHBwk7FcqRxwTlHi3iBXw68dEPd67Nn9XZ120JPcf3Q/Q9I2wnPddGCaBq/cqG/BXxNQ7t7TAZS4seFUndfflNnW7L2G0ccfcsFv37g+t89cN1tj/zmjj9d9pu/3/C7R+740y9+cta0MROC/mI4pxNJ3TAwWcKPLFwFpiY1jrdGycPHRP+Fjc5YSEKBwQ0UQoTnuNjbNPzDj19KQTRty0wnXYlF2hMCm4Gpc72SqdpgFRWMAei8KlSH/rs+WpKAAkAiC/IfQggZLhfxeuNJAIZ9XggVSNwAzYQW7Ojvee2tN7GsYZlqydZhFhpcwykfAZgx6Dzf9z28zcsAPef5Pt7B/criljKsjGljgga9edVbqJX66Ez9npOm7bPD9J3HTc4Ks9TTj73KFFrStJDb0HVN13E2wSAQuoYxgSGCjRA3IqCDCagY6uO7XrE/p4JAs8w17RvLykdqvlhwfc+Vgc+UJoRlmJZuUHayyAuAh0+IP4OARgA4BsugpP9EoP6jEuKclH/DCsw/nXFUVFQsFQoXYBL9ohjaT9f1hPX6rLeWrVhumZgX7JDPHjiyrhE/F+ATKHrNcRwTw99A42MKGZqhc00ozGFdQy8ygQORgZMR+lt6vs5F2rT7Orry3b1esYyfHUxNR9WDsOulWyojAKXpmqYxjrmFEcN9iRUb4IirTMGAM4LnlG0hLK5hv1zX1X7bn/+wYMWyVDbDdM2wLCuZSqezeBH0CyUZBHiOSgFbjdxKBxgeXDAGgAxIn9IfznlUEudbeST+e0RQRTn/SIkYngDWIrxvMMExhnXbmvXBe72lApq4Pp09/otH25pRzhUStm0YBo4nWG/RB2Gfo0jB8REOExH7EFI552FRUmpM05XmlxycMBPofN1gvnLLmGw8aSURifmDbpN+UC4XvcDVzLBkIcLelHh74IMbnGmVy/U8HHfxOfS+xx9ZuGJpSeLLrkRlisV8LteHaui6QPllp4giADwdQE0WWWoKuAiAjQKgE6AQkPrvAU0RZYzzSPw3iECdohpToThEAFYm4YSNqOGDlZ22H37q0ZffeSNZl0aLn3TciaZu5fryXAnlowAt8JWSXDBNKR5I5uGtS9MRY2omRN8Nik4Z0zFhZ9yijyympffn+5UKEtisjDTH75KuxFzB/EM3+75vpa1ENtHX1+e6PhM6OtkXytcCrGq4qS6FIYWGWiphWGbRd7WsnUe/c9/OJl+f/aanPGFg4OH23DJ1zdZ5Qs8V+pnGXN/Bop5I2cmkncmkysW8LpjC8cl1sBYFgYeho5sanozrA0NG4C4Sm4qQTAQ8hGKVcYogJhjXOEGg+uFyQt3AeTgrOOdYxQC15UIqxMEgPW6jGBLhgqAYWBRYGboaCKoFhanwdlsJXJwgMPr9IPCVdDxv/eZNTuDjazVOodPGT8KUUEFg27bvo4k5E1vys/BC9vAPYxi80ldYvuwETqwCHakEtzMJYQk7a2u20dffg2mNlVd6fuDJIAjQ9IEI2vs2+9xtbG4oFMuGYTGuYdnEfsw4jESxgIaGZKxYLCbTKex8TBd9hZzU+LzlSzZ2dwZK9vf3W7qhUHDgYmPWbSNbU9PY3LR204YXXn5pweJF8xctxGtSfyGP31EwFFjl4pyjGoqxQEoMX8ZERWa88ge3x1+yIECcw/3fx0D9Bt/Yrxzw8DwAHqm9vR39j21v951noBfRhUIIDAT0rmlbaC90G4By0LgACAAlXIo5AjXGuReUlRl4VrCiY/WG3o1aRlhpU4qA8QDBXBMcA98I7FrD08rPv/5coZyvb6jFbxi6sBjTmBJoWTQrwJhkLJwK0sd3Ts0plYUQxXLZ42rp2lWzP3w/XV9rJmz8ChZ+iJABRg96etHypfgB5LY775i3aOGrb77xxJNPXnHllShTt0wAtUWRQDgucQMp8ewQJWcAwlBJQlgPYjHLGQPY//o1RBei0qgGpg4axTRNPAY4ehH9kNDNnadsn9EtEYQN5/oeesiyrLLrUi6uGErEuQMPCYJyhGB+4FKjcE1ottZd7nr9/VeefOXhNZ3LzBqhTL/kF32GJbPkcU/PiK5S56z3X3/97Vdzpb4APY7yS55QKI+aSDEuUTLAFb63W/jehkMWqlH0HPyKKQ3x7EsvOIFvWuh4lkokcdJJZzLLV6965InH61qbLrrkF6edefohRxz2/R+fevgXj7zymqvnL1gQzrlwSOBxOR4WfyR1IQuXKIWbVYDnwk0rdMBAGWD/R3/QLlvvTN1AProN50w8CZ6NCZ5IJDALcQRpzNbKsit9TEgfD6mbRtkN//8JlAsWT4hCtYGHltg7lPIQzZUQXGcGd1RudceiD9e8O2vxa5tLa4w6LdNo6ynuqaJmyT6354Gn7n3tnZe1BNdtreyFv+lj9LCwC1EwU4w6knHF0HymrmMpxrlTY8bKNatdrjJNDbPmzlm8YhkW5nQyhUoq7LpMvTbrTSuTOvnkb61t39RdyDWPbsu75Zkz9zvuxBPueeC+nv4+xjki8QhkmVLgNP9gAdyObsqRUMFWosL6ILUi/6+asFGGuyG60JcBmsANfHRV4PkWDinoCcw9KV3XxRxF42KxwgyQldGKovAYQobPAw5IGWCj1Jimcx1FYYBbKSPblDZrxLwV782a/0avvzmwXEeVGE5C0n3qmUc3tK8xU2ZtY5abOK3ojuNgADEWHigY0zn6UqHIsP9Qvue4TBM4uqzp2vDOB3O4ruFo2tPb88GHc7G94SzqoaKuu3DxImznx3z5+DWd6269645zLzj/x6f/5PGnn9rU1zFz331TmfSGTRuRVyocyxiWH4xdAOUzhslY+csYZ+FNOYgKCatccCt//8+MUJwBaHeAagECqEDiSdDiwtA931dKgRtCS1iWLrDiMFM3BFrd8wVjur71JBYVsoVwDf8LlOC4k0Kb2naysaVZCoUzy+vvv/T8m8889fKj782fXXLKq1atWbZ06SGHHILzBc41QudFr2inLc9zwtJQhkQXhmBKMI6JIYPAw55cCNz7nnx0yaoVhm2hywUXGFiapuGjGro/nU5v3LzJtK2RTaNwuF27ccOXjj/2qOOOefCxR3pz/V39vTtNn75uw3rE4zFxIxBYAK5gTDBJuy9XqDUOUxIK7o7ejUABFRf5/leBGg59P845ftZBI1kJG0/iBYEuhK5p2Fq4YrrQ0MroD7QXfmfA9IqXEisUwwC9K3xfMgUuEBkoZZo4aBRSqUxvb++bb7/5+JNPzJ8/H8Vv3tCx964zp06YgmIV2kOTXGOFcsHxHK4YVxg6GAcaWlWEHPeUmqEHgvW6pQeefryvHP6UiA89BhdTJk32XQ/jBpWkZ7FTybwq4u6YnTfcdNPdf/rTscceO3bUWMM0caDt6elB/fCkKJS6ELnAcV9YAp6LQO7/TyyqNHRN8PB4BgD9hl5EEJZNNAcmnOIsUDKXyxmVHu3v7cMPT3j+MFiEBUrGEIMsAF4T87myZSY1vNYzoZs4vrJC0TVEsj7T8vmDj95p6m6HH/TFww79Ql1t8wH7fe7oQ46Z/do70gmccqm7t0tP6L5yTAvjAIUB4XIqFEgI3AWDjFvG1bfd/OH8uelsRlNMc4Mvfu7Q6TvsiD0SU1D5ARaPxvqGDRs2GNzAWuK67plnntnU1NTf3y+ZxHzFm8mMGTMwnvCahAAAzxJ2JNYezze4ZlkWBh9uiSxc0wzLUpxLFi4qmOh4dgQrzhwv/E9yEBZBKYWMAAqMi0qFulLhuIaOAHAQhIGgAlAAcAAigLsAFAMbIWzxyIkTylkqlfCETBPoORxh0BBcE76UKAtwPA+H0qaWZt0043njHPfGaR6P58vAk56w+Jr1a9auXa0xY+epMw7c7eBjDv7yAXseOqJhtFf2+/pyXZ29aT2F18T29k3z53+g2yKZSVWWKZTKo86DQ8CPX+s7Nr/1/rs1o9tQyb6168c1j/je1/8L3/AwldEK6DD8ZDGmbVRzQ+OTTz0+qXVCfW3d6La2n55xBqZ+R2dH4PsL5y9obGy0rLCfkAXPTha3SFXOcWgEJ/B026pvbsKzbO7q8BQGp0KX19bWoik8z4NFBZAFwFPDEiIekSqd3MGW4skOTo2UYbsQwwoPj1bw8Lqtow81NCt+0zEMA52BjmSCg2A6Ks51s/oL8pYbSC8omzY+qwQuelALXO4sXDl3XfvqlobG7cdtn2UNdawp6aVVgXkY74aR0BOTxk6dPGFioZibt+iD9s4NmsbpnSQsE0OfS1mB4kwygb1tQ/vmNZs3clPv7+oZOWLUr845f+qocX7Z0YQoO062rhYrSiad3mOXXefP/XD2+29de+VVI5taxrWNvubyK01Nv+Ga6w475BD8OIXGCvCwQuDZw3sxBqWzsxNzFB8WzGQiVyoWsDgEXsPIViOdhOIFPrLAYkaiPhjQyMIGXRAByHELlwARAI8sCBApINvA0F2IDSBwPTSBnQj/w3UMMYxQlOIUS+hCVDp8SME1y1SamD13jiN9PAAC4kAhcJUMfK/MmS9V2bB5Z8+GZauXSOZj8Nam6vKbC+Uul+MHK2WgNXEXwfURI9pm7LZrKmXlC/2r16x0fUdKiaIYUxInCh4w9B16kYXLNX7Q2NzdifGU7881Z+su+dn5h+y+v9tfMFG7ynuhpmmYQ+VCcZedpu+/9z733XPvLb+58fVXXn35hRf/cMedv7n62l1nzNhvn32lH3hlB6ubbZh4xsrtGOd85KhRLW0j9JTtGyKPj3PZVIkFetJetmaV0oUXBBjlW6rHhAjbE7mi7BEnBTaugAMQASJkyQUnwAWwNsAOhhiu6VEzbCQ4s2iGXnKwZOJY6qOKaBEVSBSNsqx0MueUHnz80Z5CToZzAicOyFuBXjR1w3PLuiYF80w72LhpdWfXxkTCws6qYS5zZVsY0LZt6kwp1/G7+rulCJLZpJ20mWBS+iiYo6DK/MOKCkicinjYf5gcmmX05PrdspM2rEvPu/DA3ffuat+Y1Axd0zDysIYXikUQFIBtct899jr7tNN32WHHXGf35jXr9ttz729+7eSvnXhSX2c3l0rJcIPAA2KMuq6L+YU+3Ny12RPy8eef+eHZP7nhzlt8i786+43jTz7x4ScfzZcLhqUzoXQdPYf8QTqdpJaBBagh4mRITmFxi7AI0MFhAVV5VQWJA/fe6uI5I8c2LSxf6EgMyd7e3pUrV6KgXWfsghgqKEBxmli8ZuWLb73e1dcbDQWUiBiUA8sZS1iWxjSDC40pwbgXfk3mGAootuyW8QFdakHRKZbLxcDHsBbJdMLXg/Wb1oYzWwUNWGiZ0jWUhIko0X9AOFzQ5CECwOO6AAAQAElEQVSYFByVVL19Rx9+5GF7HWj4qtSXw41wykAHoDN838f6j8oX+nNOoWgqcfABnzvq81848bgT9pix69iRo/J9/eg827JMTdc5Rod0XRe58AiBkolMurO/97nXXn7xzddWbFxX5nL2grkvvPna4lXLpcZ9JTE+EIknwlyklsG9oBCIwwKkwFZxuFVADAqECEIWZDiI4RLQxGgapOJE88Zbb65YvWqHadM+u99+yg80zhnGHGd5z5k1511MQUAxhrIADsbC6QguFJO+tIShHM6w37tiZNPI1oZW3/P6+npWr1+jbD0wmIeXB0M3dQv1dqSzcu2y+UsWOF65deSIdDotfR83ZGguHq6nmHkARgw6kjHJda2rq6thZNt2EyZp0mdlr7muATXXdd2ywndEdAP6Er2CQSkdL2GY5Xwh39vH/KBYKMggwPc5LJ4aghRVmyMvViC0gCcDN/CFbXpc8aQlUrbGE8XAq29txiaCd9CgsndyzhnDIqLCcQNWAa9cFfoRAxl+3MIdEogBhkyKi4KrrS7ahQApVy4KQ0831OKw8Nxzz/mOe+DM/ca1tmme1BRHu+CVPueWFixbYqdTaDJkIaAEEFjMGpBS0RFcLzloCh64YlzrxNF1Y3lRrFmzZv7SeV35jpyf87mPlQ/9h7H//oL3XnzlxdVL15l+csfJ0w3NdmQ50Bzck2HKMbSywMhgDAsYDPOK5ZHNLfgBMqWbsuyiYzRNQ+dhTmALTNdkk9mMZwqVtlTSNGrT2ZYmnjDrWpocFZjJBLonVVfja7zoOiXfdTE2bUPPJK3aDE9acEueY1im0LVASk9iG+Z9+AmyXCx5rsekkUmmm+qlpReVj4EFuJp0dICRhcvQxlyiuVxDuRqDgsbBWoKpANfRWVlHMHSG7EgKIxGGL5GAHuoQw0cd5h+KR6MwzBgEoAgAGQD0H/btDb1dDz/71PwF8/fedfejDj7M7eg1ym5tIhFwadelH3rq0blL5rc2N+oajhm+UoEXPonEXoUqwqI0zTalprk8sDKpsuMHJeO4A0/8/MyjmCs/+PDdl2f908rqUriedDEsAqVee+PlZYuWNrDmg3Y+8sDdDl80b+nv/nybTHvM9GXg4mcqSxq2bmXTNZiBXsmtSaR0ybRAYWAlcBIRWCN4gMv1DF3HsNjY3fHAi//oMuV6P//msvlX3v3bvz33mGOLgh488epzf33iwQdfeCrRVI8W12sSZZt9uG7ZHx77+41/vfPtpR/yrKWnLM93cvk+O2GamnBZqb6uBk+qdFZi3uzFc2+55w8Pv/qsqEtKgymTF43gufff/NM/Hn7wtWdfXza3YMpMY23eKby18P3nP3irYKuNxe7Fq5YZGduqT89eNu+Ox+597O2XVuY78sLrd/LM0gJbLG5f8+hbL9z70lNPv/Pquv4OO50olwqaYArLDGO0XKO/CAKdB8BBtwEgAIiZTOi29f7iBW++O3vylClHff7IhBR+sRwOVY1hOP/jtZfuffSh3r7eyZMnbzdxcnw2owSC4pgVygkwycxAMiZ0ofSETO84cafPfvZAO2WsWLN0fcdaVcnMNYHrkIMOPvLQI4866Ljdpu7FHXPShKk+c598/jFfc/SkcMpFhnIk7+nswqqVtC0siQ3pbDadwabrOa7vuK7j4CH1Sl/29Pbe/9gjF1x56ZkXn3/az8/+4Tln3nbPny669oqv/ODb3zj1lPMu/9WFV1x64TWX3/TXOzL1DQXl3/3AvV/93rfPv+LSi6+78ttn/Oju++7Ju2V8l9BNMzzTBeFHpkBJpmsdPV0//8WFPzrnp7+87qprbrv5yVeeT9bX+ob41W+uuejqyy6/+brLfvubC66+9M77/7Zk/UrHFN//+ekXXn3Z1bff9O0f/eDpV/6JPegX111+1q8u+N29f8a9TjnzNEyVurbWAvPvuu9vZ//ywqtuvuGW399x7S03Pfb0k32V/zOJVEoYOjVs3FL3hc0CFS1JAEdruipA/23YuH7fmfvM3HUP5Xj4ySY7vm1pf/u1d99+9a03YcrbyaRgHF+zhApXNk0xAJzKgTUNDZeJ9wkOD7PDx9U6om3MuNEBk5s3byzlCwZ+oZDY6CTuu8uOu+21yz477rBzTbo235Nvrm+ZMG78O3PeXt2+0hPlkizmyjkppa6bhoX1uWwYRktLS7lYLBWKSQvjNcm8gAcSJ17FWP2I5trmxv5ycfacd+fMmbNp06ac7xR5sGDNijmLF/T7jlGT7g+cRWtW+owvWrX8vscf2dS5efxnths9ZWLOK//xvnvWd2zmzBBJq+xhmZaS8bIKlKmtbd/0zIvPdxdzPGGu6+mYv3xpgQX3P/nYg08/sbm320rYuWJh1YJ5Dz7zxMtz3la1yfTols2Fvpdmv7ls2SKzPru0ff0Dzz6ZV15dU2NtfR3KfOWdWWu6Nne7xZdnveFz1dbWNn7cuNpEKm3YtmUxznHgwKRSHI30EQjJBvoPsmAMAEFjl0oldD5+124bN26vPfb0yw6a3swk561dcckt1z/+0nPYPzAPmpuajjjs8GVLlnBkY+GajLxhF7KBC0NBQFZKiHAEofU51wqFwsKlS3LlPH7JwwSyDRvHBhVgtwmKfY4IsJroKmCWMFnAdp2xGw4Xz77w1KqOFcnGhJHWil5BM7VkMqmE4kKkUinUxHVdX8my56LzMGiw3OARsMPhHU5xnuvrmzZ1u+OPORbfaHBGQMAuu+92+OGHT5o0Cbddu2G9y/wly5dt6GwfM227X132a/yIOHri+NWrVixfuSJgAeJZEOCYozMdewWTCqf0KVOmHHfccWPGj3MKhVXr15aV9/rbb0mm9tlnn6svv+LySy5tmbY9Sl61eUOu0v3phrp8oTBq++1rWxpxjMf8xvC69tprz/3Zz/FtaN7CBTj6YuvBzJGCf/WrX73y8isAfPQPG00TRtLuK+blQLtu/YM2YKrS/Gj6CEj3PQ/t0tHRMWXy5Cljx5dyeYys9xbMu+K3v5k1/wOfKTSQwcT+e848YN/9sGoJjHlkGwSn7Pm+LJcdNBxgGIZlJdasWfvOB+9i4k2dOrWxrlFhCiiGBmKSC98Url4ulFAgRxe5cnTrmP33OWDxsiVvvfN6j9ORbU5wW+ad/pJbqqtvxOEC56mGpiZUCQcEtIvUOO5SLBZhHd8rlIqYsdttt/0vzj3/pl9c84UDDk5Jra2u8YIzzr7orJ9NGTMOWykOsRpj/V095XIZ5651Gzds7uwwE3ayrm7zho1lWcRey5RICiPBDENx4QWfP+iQ31x59QVn/nzS2PGaYbqlssZFMZd3c4UJI0Ydtedhxx505LTxk1jZwQd0x/M0w8j39U0dP/G3199w0vFfXrdmDVMSU62Qyweex5UKXM9z0H2B4ziYPMtWrsCPJ/gVbMSIEdiJCuWSYZnYawY1MBPodsUZEKURN4SWsZPZVNp3PVPT62pqcYT728MPzF20IJlMeqVyYzr7sx+f/oNvfafY1VuTSksUwsJyKHtUmmAMRaG62J8AITQspus3biyUCqlsasy4seg5TCDYyuyxsmadrizfDQTjxULO1Ezmid2n77XnnjMXLV3y+LOPrOhYatVreppjRcXTCl0bPW7sxMmTli5fpml2Q1srthkcFy3Lqq2pwfR1fd8rlYr5QtbGmh+kDKvcn5dld8zItja7ycuX3P4c5qjFdAzTbDKFbrjg5+ee+ZPTVy5bXuzpxbMr1xdS4SlCy5jJBD4Tt6/bMKKhCblQWkI3k6alScal0hhHWN7tLeT7DC6YL51SOWnbWOqTieTB+x+ADsabaENdPToeH/x+fOqpN157/cbVa1Fm76b2tGlPHTextbHp4QcePPfcc6+65ppFSxbjWdBEgecnLJsNugRaXG5ReWwmYUw11tbt8pmdOtZtwPDEZ465yxe/8cG7WPe2HzPhJ9/+3u1X/+aAXfasEZYquX4p/D0PrY4BQdhSktCEUekePfBdJbHs6a7jmZaRSFjQU8maAAuZ72qCYZ/RuF7MuaKyYhmmQIyh6bIshGMeesAXxo6ZOHfhB4+/8NAHK2aXRb+V1PtzvZhqWTN9wP6f/XD+vKffen59vgc/TJcYntdHZ4SDhjFhmoamYQzrjOEbIRZey7Iwb0qqqAlhJpNMKhurgGSZRApNmbWSI+oabaFPnjJ1/OgxtmmiZXTG8ZgB8yyh6wFDTMZMuG4RB7bAwTKMMcyUH9TX1mFXdssOvhKg85hS2WQKHVmfqSn29AX5UjihHc/JFYJ8sbWpubG+IZVMJoSx06SpdXpiRLLmmyd8ZddpO06aOBHr5+x333n+lZfQf3XprK2E25fXtrTslk5jAndWPHJDAhfAXEklkjvvuFN/b19fT0+xXJ794QeO783YcafLLvrlCUce1Zqq1cp+QgkLTYTVBVOQMfQi8gIoiKzneaiKpnHPC9dSwzCQNHJEmxD4Od5DEzMlmMYC5WMRU5JxriXsFD5Twk3ZCc/xapP1+R4vazYcuN/BI8eMnD3nrUeefWDx2gWJWtNMGLn+3o7OTV86/PP5fP7cSy5+8OknjLqsnk6EuxdjCYGfi8MKJBKJcDTgBox5gV9wygy9V9mVXc+rra1FrWzbxg9S48aNu/XWW59+8um/33Pv3b//Q9vo0ZZIcM4lYyWn7GFNEOGF9kHLwtakM3gKDMeMSOHpuru7uSZ4wtRSiWxtDeMcI0kw1tXZKTQNWTAj0c2Yr6Zt47633HbrFVdeed999115+RVtLa353v5dd5p+9k/POvvss7909NGJbHrNunUe2jAIMPjEoP5jjKFwWIwVxZVCWwO+lF4QMMFR40lTJiO55DhwzVQiYOorXz7R4lq+uxdrUQqfXYoOhjNGH8IULvRiWBiaCk54Q0xCnIOQKnQOWy65mG3Nza2jRowr9Jf6+/PCEI5XRvOhmQxTZ0IVnTyaRjDe39/vlb1CrlyfaSz1+GNbJ0z/zC6jxo5yeP5vj/7ppdnPJ2uMhG7ovsIH7u9957s4O1xz601X3Hy9kU2FA0gqjAxMOF3Xy7hcR+OGy5UvmLDNcOMMylIX3DJw2PMZaxrRmqmr2dTVMXfh/GVrV67esA4H8kRNJs/KeMfHPpKsydgsWXDLGKnYmXwZoLd8JV3f0ww9JwuZ2hork8JZ9/FXnv/TYw8sWLU8UZPFeQd14AIPxGubGrCx5Qr5xpZmt1Tq7ut9b97c9lzv4tUrXn/37YYRLajYPQ/dv3L9Wmzwmm0aWD8sE68xfhCYlgVwHjYjuglNBIAIdCxXDED7RsDz4zfusu919/akarLNrS3ohoZsbeB6s2fPxh6L7RDBOPJAT5iW73phwZCGwtaJziUDGG6q16bqnbyPn3KELnTLcDzMURVIaaZ1yX3MoRTeV2yseRldN8t5N2vXuv3BpLFT6mvqi07JqtGXrJm3qW+dYXLuSx7IPXfdbeddZuR7kMNI5gAAEABJREFUuh5+8vFX33wjkU4xhQnObN1UjheEvaACFphCY36gM55OptJaErOBBRLfBBSTra2tzc3NmxYvufH635z6/R+ccsopZ51xxrq1a9H2GGFMSs9xHVbG2pBNpbE4WYZp6YYIFMadLpkh2b577i39ACfbK6+/9vobb1i+aBHuMrp1pF9ymmvrZbEUeH6xWERz7fyZHSdPmYrCr7vm2quvvOrHp//khptuWr1x/aoN6267846fnHnGxRdf/MADD/T39bU0NVsWFm/Nl0GAqTGohQXWVkAwVtWLxVIpkUrOW4Bvla6dSuKMtNOU7caPGPX4U0/e+/jDPaU8TlFGKqEEN2wrHAsYByiEYRaFRaE0gDFJUFyiI9mWi0ttVONYU5qrV67oK3QZlu76PsZNoLBhOkoLUKDrSt9nnhty0zSTZoL7YnTTuHFtkxlazeTLNi5ctOoDriuMJ+l49TW1bW1tjWPHdnZ3Pf/iC5qm+b7f19UT5EtpbqSFwb0gyQy3J5fweUbpesFVbtmWPCkFKzibN66dOWO3U79zyg4zdi315XC0wZDFR3DDV0WcVLv6kkqrtZLFvl7hBv3tXQ2pjIEWLeB7jqgRJkoI+ov4gHXK1/+rrbG5VCy6jrP9lO3x4/MBe810e3NATSITlBxD8bRp4zxx9CFHYDPy+wvdGzY11NTicI5FTukCRzzG2LrVaxA5Y9qOe07fJW0lwoVEBSUZthJS4xBCDrQ4qWhHEK5YuYxThHBKpZpMFmPQNq0xDS1fOfrY9evX33bnHRjpLpNKE+GOomEV0ZFFkwwA4YwRWOXa0n+y0p2hxJU+fsSkMS3j1q5bvXDJfMkCzdbRbZxj9S4yA2c6FShl2TbW4UD5pqWjPzJ2Rnj6xDGTk1bG83AAL8xbPrfsO5qhY7fAMW/DmrVeybE1o7e7JwgCC4fSdOaowz//u+tv/MXZ545uGdHVsfnbX/na7dfd+PMf/iTLDQzAn55y6p3X33TqN79TY9hNyezRBx126c8uuPyiX1567oW/uezK399067SxE8c3jDzntNPvuOmWrx335YZ0zUnHnXDbjTef+t/fE57EqQTijddch57LGHaCaT899ce77rATyG477HTxmef81wkn1WIGCOPX5110w+VXHbL/Aeg/P1dM6uZ/ffkkVOz803760+//6IoLf3nGqT/GiJk4ZtzpPzrtVxf94twzzjrnx6efcvI399hpBg8kR2MzjiYKm++j/7BCM7FFQv+hmckTQrhlZ+yIts4Nmx5/5FFNMc2Th+x3wMyZM7mhP/bUk+s2b0Qv4vyJLRpZqM/IYnGGAsBF/6FYslCQJPGH8ZG1o6Zvtyvq9O4H73X1d9kpw5cSN0W7o/Ud6brSLQclyTyMsrDDyiWcR0r9pRH1behLKZmZMtd0rOnK9+Tcsq9kyk6YAetbvymjmXtPD0sO+zWfb6qpO2DGHvtP3702kQpKzpTR4w6eud+uU3fwenJOR++OE6cctvf+u0zcLqW09pVrgp78HlM/c/yhRx5z0OH7TJs+pWUUpm/HhvXN2brDDjholx129ErlCWPGHnzAgdO2376cL9Qk04fs/7lDD/gcXjByXT1OX14v+SNTtT2rN2Ci7zVtZ9lX2LB8VWO29oC99tll+880Zmr7u3pK/XmsDU5vbnLLqGMPOeK4w46cPmm7RiNpecpwgjGNLfvuvOs+M3bbZ/puqK3mhpM+KJQTmpExbcyQsP1i/wa6Dy0LEW0NS7Cx/vpyxwlTZkyd1o7X21wBUwNviiOaWzTO161b9/Q/njEMA/MGLQVLuVAOAE4WpAL0mmIMwO1CCCmSWmr7STuMHzdxU/vGFWuWSSZ5mEdgQjLGrXTCzNqOdNygzBiTEv0rPdfFbmZyQ+OmoZlMY/gk2tXfjVmoc4F3028cd+Jp3/neD07+1hEHHeK6rh+Ei7B0vVx7V7GrV3p+MpEo9Pb3bGx388X6dBbH/WJvf9/mTuyU0vEwCLB4WpqOzVLhhwepUokkFmTsKVirA4aJIPLlEpZIXzAjYVvZtJ6wNnS3FzwH55TahvpASSXloQcedP0VV5107PHc9XFQGDN+nJmwHcfBxp5Ip9LZTH0TurIGJedyuaJTLhQKtmHW19aW+3K5nt6kZuB9nzGWSITrpxI8k8loQmAWoVbQqyDQulUSXDQzliPh+FNGjrn4jHO+ddLJpmEYQkNzYCBgRGDtxlDCHAqC8OMTuhDtDyAvgG0PACGAS+EDQgmGvT9URVAOmmua99xz72Q2uWjZgt5cN+4QeIHyheBmb767K99uZDQzZeAWhmYKvE/7Po4PcKUToKhAMh2VEgKLvK5prOx96aDDzjv19B98/Vsj6xrRQFY6yXh4Ze0kli8MNdfzcJd0KoUmK5VKaDsuRDKTTqRTjgq0pL2xqwNfPv/y0P2/+8vdf3zg3lnz3udJq76ttaOU+/OD972/YnFBk7MXz/vjI/dfc/tv5yxftLHU/9Kctx/859N/euzBd5ctrB3ZghOplUxMnDy5paUF3ZYrFvAx6/f333PD7255+qXnn3395WfffHVVx0aeMPHr8fxVyx554R/3/+OJN+e+hy8SGBbYszBK3pg96/7HH7nvyUcfeu5pvI7b2bSm6yqQ6MIhZqHiDL2IVgYJ25Yx9B/isCFj1GN44tcJU9ORGeuY9IOTjznhhMO/sO+M3b/xla8qzw98HzstTlkoAUAJZEEiCMUqQMEMdxNMaoq5JdfQrM9M3am1fsSmjRty+V40ru97yUyi4PU98/IT9z/+t/XtawMWoHDbTHGuCU3jugqUG0g0TgmF6MKoqanxfEcohkmGWZnv7Amccnv7OhRi1QmZLDtav17DpO3m3H5hCXSbrKzYPNy4hRIaC5jjeJplG3bijbdm/eJXl1561VW33n3XRVf++js/OfUvjz1YNhhucN3vfnvaeeecc8lFePu88obrbvzjnZfccM1PLzrv57+6+LLfXPvzc85Ep27IdfeXiw8/+fiRRx5xzc03WrWZF996/ftnnY7IW/9y96XXXX3WReefds5P//nKS31u6d6HHjj93HNuvOO2m++6/YdnnXHtrTc7OnNNcf9Tj4FjxNz5tz/f/be/vP7WmyXfDXC85kwJzgZdAs+D6e8zNI3iaGvGYDnnQjMY13yc17nGJDd1C89pKi3LrFO/8q0LTjt7dH2r5nM8t5TMtBKYE4AvsdygADRpCKaEkHgr5spHS3GuJGe+UFIwZVmJUs7hRXH8kcelzMTs2bMwo5QZFET3U288sLRj7vq+5T39m9Gv6D+n6Bqm3ZPvtWutVRuWBayQSGi6ZLYws4mkUywyDWf7sHi8OQXMSzfZrtX3xsJ/3P3Ub2599Kq/vvT7ORvf9dKutAK8enIlfMUSqTQTmlBCSJ37wnECrlmNza2OH4wYOSrd0FA/ZnR34N796AO9ynWZTNfWbMr3PvfSP3ty/fiAlxzROGfF4lfeeqPsOlLjmXFjlqxbvb6nM5nOekyKhhqZMju94h8fe2BTqX/cjtu1bTfRM4Wnsb0P2P+YE45/4+1Zf33o/kRdFtNrwsSJetJ+7YN3/v7C0xu8/NNvvpLXZOPYtubRbfguXV9bh3c53TQwoYWmSaaqLsEqF6ZgCBX2IkVU5GrDFTMDZvhoaoYW1BRDjyEecQO2MkqIhyJnkjHFhFC4EVdcIgdTgis0mYOTC5M8oaX32Wv/Ec0jsXsJU63pWLq2c1m/u9lVOW4pxQOhc5d5ObevYVTdqs4Vb89/syyLnud45WCHSdN0hpKZZL4yPKtGFyl/VefSl9559q77b3nm9UeXty/YkF/59rI3Hnzh/n/Oenpdzxo9oZm24QeBJz2uaRzjyg80LrDf4CUY3xzuuOOOG26+6fa77jzyS18MTN6d70eflctlx3GYoU2ZvvMJxx137NHH9OdzUga7TJ9x0olf2WevvTE28Qtid65PMoYv7+gSV2Mdud6uQi5RkzniS1+84bc3z9xvX27qNQ11+HUJP4C0d7YblnXWGWd+9cSvTN91F9xo0eoVfX7Z13gynTrm+OMuuuiiX178i7322svxPdw9mUppmoZWrUL4/JC2NroKGxlKHPFU4rAECgMnUmUxLLDzBwLPFfaixIkFYLoClDJNs6une3NH5647z5wweqrj+EJjuXx3odyjG0ppns/Rc/2+5ciUa7WKjmD9y+8/v2jdPGlxrom62tYdt98lZddiLzTTIrCKSzvmPDP7gUde/dtLc57Z3L+23+1hBkvWJK201llYP3vRa6+9/1yv26cM4THfDVwNr0IqCKSnCxZ4rgyc0W0t03ecNn5s23bNEyeMH6MCVJ9h+7B1Q1PM4to+u+/5g298++RjT0gKI6lbh332wNO++/3P7f9ZWzN81+OKcaxiSmFkYM/u7u7evDlcSHbYftr29VPwQaDc0dXb3YMXpL58LtPUiC8JXzjwkMNm7r/jpKk4T3W1d4hAmZLlO7rXLlrWs3Fz2k40NzXhZ1o38APfL5fDwx376CXQ+gBEsiBxRCIIgCRYQhUnN24pbGDmIWFgujA8H2McU1AJvn7TxtnvvoPPmxj+OG7gzMI16QYlYTMrbaTrkiIpXdPpcje99sGLdz941xvvv5ppTGuGKBackc2jGxtaC24+7/csWvvhw8/d+9dH/vjq7Bc2dK7Ll/KJRMY2stLV+nvy2IqzDcmc3/7B0rc/XDK36JXQtZ70MXcDFjDma5pyfSeRsgvlwjXY2M4/95tnfvOxxx7hSiol0RmmbuAol+/pa8zUjK8bXY/zjzC0QI1qam1NNqftpFsuYyozFnYhtmesKOgnoevoS9dx3n/3vcXti3K9fUYqjVMuegLfDg3D8Bwn39VjSI7xkbBtTdMy6fSU8RN1yR665++XX3LpTTfd9Pbs2Z4M3MCXUgqsGSq8WOz6yCxEIpJgI5ALG0dVapWLSCiwcYTDU1UEjhkJhu7T4bvKmb9k/mvvvO4pFy5ORmjTvJMvByWMRlcvdpY7Fqx9/+X3nn/2jafa+9fbNRY2g97u/lEjxu+/5+cyVmZ195Jn333k/n/86c33X+3t70pamYlt2++z8yFH7H3csQd//eA9vpg1m/p68kqTRkaVRWHOgnf7y3kMAhUeA9AugdA40zjXGDrl7ffe+dPf/vzwYw+99MqL8xZ8aCVMNB9jDAdFQ9Nl2WG+1Bnr2dyBfUR4AWfhwCxjM2ZhjO/7WNgTlq1xbBZszKhRO++8cyDlY4899rOf/eyxRx4NPG/yxImWYZbyBen76GxkQV8Wi0VN0zBY0snUUV/44tdO/Mruu+4WBMHceR++O/f9vlKB61q4zQcYcKjOR/bD6llY1frkRhaEgGKIRBYKAQoRWHDOGMDCJ2V0cexcXPqex5hsaGooycI7C95c1b5S6AyPYeBVy0wKTevJ974269Unnn34Hy8++dqsl3LF3lQq4xWDvvZ8U4UumdsAABAASURBVKZ1ZG3b+uUbnnr6qTvvuv39ue8nE+nPTJtx2Ge/8PUT/vu/TvjuMYeduM/OB8ycPHPmHjMnTpyIDguUy01mJvRcMacw8wSmh8LFOKYAppPsLfQrQ3t/3tyiW955111uvf13Rx93LFYFdIBk+BynJxIJ07ZNXecMqzD2YpfJcInxWDj4sKjgxFF2HZ+Fx2W4htDa0iN3mz7DNsxN6zcsXbAok0juufseM2fOxFsmOg+rDiarmUnhNFTEVHUcz8EGyvGl7cSTTrrg4os+d8jBZjLR0dPNBGe6hsqEFaZGjFkR49U0niHiROI2ykYiueAAJh9GKwDCGLZDLGmS4XTCfPQfBmC2NpWo1TvK6xeufU9qgecGmWRtNtNgGils4AuWLli+ell/vqcmm61LNfKSkfSye0/77JH7finhp2e99NbsV97bf5dDDp95zElHfvcbR/3ggOlfqNPa3G7mFvxZ77354It/f/aVJzZ1rQ542VfY+wKDGRNGj08nMzjMcIVxYjCFQcw8P/CUkoJjP9Qss2lE64RJE2traz0vQCXR0Fj6QNHtaHcfC6+hQ1dKYaK4KjwWQceLpguVSfyUgb+Gput4yEIZv/ONbmw5+8c/uerSy376k9N3nb4LgvEzdaFYnPX+e4889/Qj/3xmzcb1KKq1qRlJTz791Dsfvt+V6+t3S6XAK3kOJrvjuYqzVDqNm8aB1v5IFyINEgACgAARAY+D9LhFKrkgBK7QZwDuApDGOHZ7JnGW8TxPsUC3DWHLDV3rGQ/KhbLOE8K3mKdnkw0jm0bttN1Oe82Yue/u+x2818HfOOZbp3/rZ8d97qQZk/Y4cM/DvvO1U3783dOPPeKEvXber8EcEfQKXrTqraaaVIPO9XUbVr/46j9feeuFrr52zAND6rprp7TaqROm1SSz+DjAJdc0nTGOueRJ1dTSWnbd+qYmz/E/fG/uN7/6jdtvvg1pNdi9LFtj3GDC1A3BOGc8m87UZDJY9LBmJriN6YUn1Rmvz9ZIFgjFnP68oXje7Vu8YKHyfPwGgnmZra0JlNq4aeOmDRumTpg0afTYGjt59XXX3nrn7StWrMCBaMqEifgwdPONN1155ZU/P+/cF19+GcsS5isWAHQwtkNY9tFLKSXiCuecXM4HCLmIA4EFQAichzGcD9goCQSgGBB8ElOBBJEBw4YMhFwGgeebum5opsY0poSFNU7XkZS1a5uzI1VJZzl91yl7fvnwk7904DEHTD94r+33HWGPatJbzHJSLyQa7dZau2lU4xi/P1B5prmG4dvM42458B1XSnfsuFGNLTWJJMrnfiEodHgNWuuhe35+1+13KfbkTY5bGyzsRZx9ueC6U3K9or/PHvvO3HXvvvZeraw+t8f+Lel6y+eq5BoBSxmW25evS2UKhX7cwlQCP/8U+3MW0xKagW+eCa6Xe/prmJ1kWlMamzYv9PSNHDmyq6/3/QXzLrz0kq/91zdO+dEPb7nt1kwqPW3cxO9++WvNdqY2WflPW5Q4/qijj/78F1YtWbbTtB24L518kTnedhMmHfTZA4VUGAFYDBTfugtSC3POBTGyaMHhCOkf324tCndl0V1Cgnowhltzjek6tzRluv1KD6wgkJ7jJc1EU7YFa6bh2Cm/Lh3U+T3CLNmyn7GCwJs/L+qqpPlFFpR4ueDim4OhYxvSLBO7aAITjistcNhO203fc+d9EzLDcsbo2kkHzjj8K0d8e7ep+3JXKBxFAxZgL8Ps8zg6EjPS4nZCtz8zYbuzf3TGH357+5033Hrjr6/+4w233XzVtSNrGvDj9i/PveCeu+4+eJ/9LaF/Zsp2N15z3Y1XXbv/XjN7ezumjhr397v+ePett+/5memFXM8PvvXfd91y22nf/2FbS+s3Tvraz3/+8wMPPuioY47ecZcZeJucNWtWx4ZNWTv5pc8ddvNlV1936eVn/eDH11zy6+9//Vu6ryaNGnvJBRdd/stfnfGDH11y3oWnf//UXaftqDzfK5bRZGhVgMUuuGGbQgGDJRCHBaDELdwIpJNLHBYgBRYcvRVwKblkYIxhTQ84lhkcobEDKRzkLJHYafJu0yfuPaZusvKFZZnlfGm3HXc98rNHfvXIb+48dg/ebyWcrOHZhjQt3dKVpnFdCJ0z3dBTnBsuTg9B3g3yXlAMmKNwN18Ix/R7jH22O+Qbn//Rfx11+lcOPuWQGUdPad5Z9hqypDSmcaZJ3/fcgHMNkL5SXtDf0VvuLew4YbuDdtt7xoSpTWZqXF3r9AlTkwG3Jd99h50O2HWvxkQm393r5os7jJ+006SpNWai0NWbYfpu231mh7ETDcnw5tBQWzd5/MT6dHb9ytVeqfyFw4+44GfnXnDe+V//2smN9Q1cMXy8ZF6Acurt1Iwxkw/ffZ8Z46ZY2FUKDr6cNKdqdpkyba/tdwImN7dZAfPzJYMLjE40KWMsbuGGTRmXiCNhG0AMQAEgADhZECDOQ5fDAOEffMWQTDAmCoWCW3ZTZmrm9H2PPui43XbYyxCmEKI2kx3TOmafGfvsvN0uVoAGcnVpmphgumVq+CaABdgJN1EVnhIN3VL4mKEMpjSlOFZp3MbQzKSZZmUtrddvN2bnSS3bt2TG1FgtqmDZWlpJbpimnTA1A4GGgYYxw/sampbUTVNxTDjh+F5vvtTZawbS6c2lDCtl2qWefiyMac3Ezhe4Hiu5suzqijfW1mUMG8H9mzvxvo/IQri6CkxBTbLLfvmrk0886czTfvL9//7uHbfe5hZLLfWN2USqr6s7Zdkj6hplX0H25Asd3U4v1mRhcQ2rcefq9YmAez056LJQtoRu6gZXTPpbXyrwpNTOaE3wAZAEC5BEBDYOSoKFCFsFEmNWcBXdBUTgH7Jks9namnpZ5n4hqEs21iVrNS6klJoUhd68W/bLeQcLJF7I3MArlPIlt+Qqz7D0CjTD1nxVcvDRq2RrTp2lanWVUL5A7waBp1RQW5stF4o9nT1+WQql+Y7yPIyf8P2h5BQd3+EGZyIouyWAC1UuFSxTpGxDBU6pkOdMJhMWXrdtzSgVir09PeVyWVMMs5wxZllW0k7UpjKoMMai9PyadCZh2bqmGYrbTEOp2Mz8suOUyyuXLX/rDfwUMWfdqtW16Qx+a0SvtzY0oSobV63JWAnuBQmuIwkPZ3KtJpHKGjaGkeErW+gJ0zJ0XQYBbg2ilEIFAKVCAleQAwYCxAlxskiqAumRBSEgDIQsBg4eG0tn6HIYVuFoSumUSng8HPUzdjqTTG7evGn16lXLly9ftmSlwc21a9ej55guO/MdIoE2w+c4rD2e43ldvV09PV2OX3BlQRgeFlfDMHjYeLpm6ELHqh340lu5ekWhXERqXWMdhlBPXzesF7hQJBpEKKlhvCifewKdnzBMS+BwGkivUMiBCF3ky8X5C+cXyiXU20ol8UEGpIjLdZgmVq9e3dfX5/ie0LAAKMhdPd34zNSfzyWTyZSdsEyzJpP9xfkX3nrzb88986yzf3w6foi/6leXfenIL1gGHnCtZdvpmqyUWGTMIAhKpRJsuVQqFgoYOoHva0Jwzp3KJYQwhIaxgial5kVliAj6E/kgg1EVAxeIwuI8EokIxvQAdxYVV+H2mkL/BYwFmsbLJRdHCV3X+/Mdy1YtVMJPJpOc6TXZxnXr1+fL/YvWLFzbs7qo5VTCNzOG0qVuGr7ve7JsWFKZZSsr9UzZ0bv7nE295Q6XFTRbWGnTSJor16/sd/qZpdZ2rJq78N2u3GbN9JkZFNyCnbK5KTZ2btrQsYkZiLdLfpnrmAyOhb5MGlbWZjY30oYjAmZqiRp8BUr5gilNJLMZzTZ7CrnO7i5fBkYqkayv4ZZR8t2i7+qZZKquxlWBKwPHcYRUu3xmp+OP+OLJRx//nRO+evyhR45rHpHUTExcDAjE9xTzgak5KpCmpplGIKXQNN0wMHsTySQ+xyjGXM+TSqGVmFTlYjie0JjxNqfGhfivQdnIUnSckwIbF7dyjsqEU7DyF1EMNbZsA288eJ51GzaUyoVxEyfghXrUmNH5UkHoWqa2hpt8wtRxGzs3LFg6/5XXXpy78MNCqV+3Nd0ycqXivAUfvvT6Sz2FjnXtqxavnL9kxfy1G9b05nqKXtmRDtN5wDysb1iE3cAd0dba3df11uw3Fy2d35fr6ezePPvdt2a/9wZIb75r8bL5r89+de7CDzp629t7Ni9etnDO3DmdffjlyGKmmrd43jPPP/Pu+7O7+rswAlauXTHrnTe5znRL29S1afact+cvnR/oMpFNeMqdM++DV15/dfWaVfl8LpVKdXd0dm9q9/pLJbzJSM2SWrm/aGom45rkQhgmZjlGhtA09B/aBbONcw5brlz4nsAERzO6ruvLQDN0xMSBpHAW4g8BkxrAdAYojnRY6ATwj49A4dMFFqtAqYBVEOaVGNuM6xwtm3cK2dqafL6UzTTk+gtlr5wP+vucHk3TEmZixbIlTPoLPlyQtJJjx47PYYlLyPcXzXGZ/8GH89raxk+YMFmYxsjRI7ffYfvm1sblq5bYKcMLyqZtZLLJXF+vH7ib1m5uaWityWaXLF+4/Wcm19Vl33jr1XTGSqXNiZPHNrbUbu5Y31vo3nPf3Tf1bAQ6+9s/mPfu6DGt7ZvW9fZ19Oa7Fi6bu+POU6yUmLd4Tm1jqr45M3P/3Xvy7Rs6Vvf2b56/+P1Uvd3et3HJ8nmZrD123Ih999urffN61y2XfVdgbQ+45nNdaR5+9fSFrXS37BmaKZ3A1ixdGIwJH/0TYJSLIMCejeZXhmFxrnElEKDrJhc4OWlM6AhER1DvoLNBBP4RVGWfJBtXiH8cOziv4kxWgOxb5p+AiEqXPVczDSYYFsbenv5UMoMx63rlVCaBWZLNZvv7+2E9z0un062tIy3L0jSOKShMHigczVRjY3NtXZOUatmK5d3dnRs3bqypyeL4wzl3vXI6nURL9PfmpC8b65vWrcNUX79u3ZoNG9c1NtWjZMPUmpubM9lEV09ne9fG+QvnSe5ZCdPxyrvtvvvItlbP85pbGguF3OhxbSNbmpXyxowZ1ZPr6u3q7O/v9jynoblO+d6UKRNGjGgpuYVRo0Z2dW3u6GjfsGFdsRh+tha6xjV0oo7NTyjBJddgK0ALYGFEm8QbDa20DSi0JEM3V4cMdCEVRBYhIADINkABcYtgckEA4nELESAF7Yu2Jqt8lUlm0PpCCM5FB07ndqp9U0c6mUEfJO1UTaY2318wsJu5AQYFBqb0Fdx0MgV93Zr1gSd7u/vSyTQIZwwBdTX1mze2L5y/oK6mFj+5lQrlTCrT1tY2dcr248dOwLcYjesotlx0PMffcYedJoybuPeeM5samnF3WMSjY2uzdbDNDc0I7mrvyqZr1q5a293ZgyNtT1evIQzwkS0jTd1q39iO1KWLl3mOi8Gnc2EZhpTSrVyO4+DBCfT4gy2lRhYCRgjoAAAOdUlEQVQBg4FUiFVWRD4IgYIiDpcABYQsEXCAOFm4QJxXuZQEi10Q1kMDOg5mWHt7O74TbtrY7padIJBJO+n7QTadJcsY7+nqSSZT/b34SMMFw4Ij165e29neWSo6GRzsUhnkQpuaho3RUCyULd1ErkJ/cdy4CdLDWqBlU+ly0UXn2RaI09uT37Rhc7HgonvKJR8jgDOjVCgzhUljO+XAMmzBzUKuqALR19PPpIauyvUVMXQsI2mbCc+RXImElUauwAvHDYKz2RrTNDOZjO/7uVwOU7kyLjkelm254nyLtvUvUglbpS0MOihZEABc4B8xEAJcAlwiZMklCwUEAAGIVFm4AFIByQKAXLIsYJxz7HkqUGPGjAHxHd/QNBaIka1t9TX1LU2tGP6YByOaR2DOwY4bMx4bJGw2lR3RMhId45b88WPG14ZztDR10vaj28aUC2V0m403ds3ecdqOkyZMtrREMVdCgW0jxhT6C74TqICnE5mxo8cbwkwlMq1NI9C1ud48rPTUDtvvmDDRQ8lJ4yd7TvCZ7XdsaRqBeOgpO23qtm0kELnzZ6YnrBRi0sksl2LCuEnZVM2EsRNzvTkueXNzK37oqM3W1NfW2YYZhL+sMTw4gNagJXGAb9m/4BIQQCB3sI2ngoezEH/iiPJAjDgIXEIVJ3ewHRwMJQrL5/OGMLB4oiNHjRo1duxYdOTIEaNkwFoaWwxho9GTVgbdk03VeWVv1Iixddm6lJ2dMHYC9InjJkKpr2mQvpw8cXITfmKob5aeNDQjYdqe42Fxbm4Y0drUWsgVMsl0bbZ27KixY9rGbzd5ByF15Yudpk1vaRwJDrvD1B132G6n0SPG1qTrx7aNL/SXA0e1tY7RmdlY1yJd5hT9kc2jhDIQM3HclPGjJ44dNcEUdmtTm6YMlDaqdQxSR7SOnjJlO5y8WlpaXMfv78/hvF0q4YXPY1zi8QFqARCAOFm4BHJhhwRiSAchhF0IiZxBtlpAJAA1buHGQUmkgCsuMf8ilwhZIQRWm3DDKLs6TlyBckoOV1xjuld2lY8v0b7AiVtxvGdByfcVYMGlF+jcMISuc016vqVblmHVZfF9B19hfM/xk1bSd33f8VCabdga1zHpi/mixoTvBFxpTtGFDVzplsNbaNyA7mEJd6XvSukpzFTMxSSmnWaBIzXwVLngQLGNBCwU6TNEIp7hU2ulzMDDtwGFJC6F9PHuq+EZAcxINAV6MbTRR04uFBfUFHEdClwABCACC8CNQC7swEIaJWyDIHobqVVJg4OrFF3XcZYpl8sgGKdIRV8Clo5BLT28EDme70s8pVLc1HA0YLCmaaNjDLzYe0EuV8DLEnamUqFYyJekr2x89jItFKsCmc3U2maCKd02rc7OTljBdcEMz/Fr0jWGnjCEgU0xYSawBepcLxU9Ljl05atkIgulkHfAsSki0jSSLEDb6xrT+vuKWC2LBRevd64jMYBQDiJxL68cGELHszDGAXSe53l4RhCG3Ooj58lKGOQBkEuWJHAAnGycgEcIuxARaDtYIEoAj0TwOCI9CgZBAHQAhEAclkAiIpnkHAdrzqHbho2HRyugydCCaBQVMI3rCStp4lSBlydfIR4iugo6MsK6Zc8y7KSdgkWSLoxUIjyLgnsOfobEvGGIgYt4KAgjyxhOvJpTcpEFFgHQwUFQAoJxLwwFAHcRTAOBAp0IxgQiUTGkggeeBIdFIQhGmGnYWHNswxJKAHgiI3yn0PGOIX1PBb6UIaKmIAIbNsuWf+SicSDwygUOQIcHCx0WgAgMdCGpkY0I4iJABODCAkTIRi4IEIngVRicNEgRaOhKLhD83bZFAAFhBHJhIxcELiA4poESDIC3TaskR8gnjQzzhBnDVkV2ejSycOOACEQKeASI4LAE4mTjCnHY6PHAwyMT/iAaIAIbASJALpHIRgSpEQchQKwCdIxuACM3AlxAKZy/PwGqSmYs/kRxviWQS+xJw0FhufxoAN6nhwNTASVtJXQTyfFQeBaOESPxPAxv8UgJn5qFjUyEVcYQOIDUCOSSjcQqgtQI4XiJHMSBwwJEYP8lKBhhESFOLlkoAHgVSCRblfTJXeow+ckzhjlQByBklVYGgQuADImqpAFX4i/Hv8GgQqATIQu3MmQrf7cYJIFGFoQQiSAARLIf6UJI2wDlGTIgnjSYQyFEeeGCwwIgNGYrw5a6AfLHBd6xBoCm52yAExmscBSLPh4WSgUAw6xROL2EYYpjHg0LWXnfhUVYxYZZ8SAAVwMTjmZ2aHHzCvDIBHggZEGqUKXHXeJkP0EX4gaUhwg4Ae42EMUQIYt4ELJVBOInATU0ymDh2sjoQtMTIQs3AilDW9yXEgYT0qtsFAadOLq/QqJWDYfM1lQWjo9KALStgDIYSIYIG4Fc2Cp8ZNQjDRlgASKwESAC5IJUATqUwZaGJ+kUAL4VtG2wcMBuEYcd8ihqELZkqv6LPquWyK9M0yFuIdG+lQlXRRhDUUMAvYUksiBAhYc3oceExUQMHwysgjAt9g81kRUdJiaHOeJunEeRIBHCLiSHQsGHJHE94hRJlsTBllIjiwAgcqsInqpK+YQu2jqWAweTsANiSrUbT/p0eOXpBqpR4YxVji2hJRLeJ+w7NlCZMJgiySK9ikQuJcVdKOGUxx+gKgEKQCJZuAS4g4G3V7y1AIghC4Iw6SsAr9tShvWGEiEMqAx8/BaMTzKhrRwFsBMBXDFAMHzACAFlaAwcQdEQAIoEBAtFuABcgBQQtJtikm8DXOHdIwRe9YDKcYPjba+K4BZQyIIAFY6/iA0kA8BRZTwSxysKrzzhQEzYBIFCu0i8JkpcoaAU6gcCyznuONBclEoWqdTOIFAAEDwbsgwAPrGIkEsWIiFyQaDAVoHEuKUAUojDRi4IAGUwhtOjSAR8IkQZ/w2CG0W5iJMlkfgwdutUQTDFgMQRF4mTjWLIJRuJIGHRUAnwqwi5ZJEaAQp4ZEGASIlIXIw4CIHCwEGAiIADkRsRiP/7wN2B+H3hAlAiCwLEleE4hVEqcVhCJMIFJ4BHgAJOFiTCwCyEPziNROgEuEMCqZEe5xDJJQsXAAeIwA4HxABIhQUiAv4/BNxiSES3Qyo42YjAJQxWSB/OUjylVvG4iwByycIdjIFZGEUMJoPzDFaiXIOTIiUeE/GIIIw4LEBunIAPCUR+IgxZyLZFKh8xILAASByDFaTGReJkkUSIu3FOqWRJJwslTsAJA12IZAAS2YjAHRIIiEABcImQrXJJHNIOjoQCIBgWAAFA/k8Q3bqKwCWgVkQiG1fAgSGTSNx2KsWQpUhYgBSy4UJKrCohLlISbARKrbJIhQILENmGjZKIRFmGJBD/p4FqDAm6L5KqCFwSYQlQCHBBIgsCkEIkzqEQSIwsCEBJ27bhLEQogDjYKpBIFkkgBPDBQBJEsiAEcgdbpJIIAhAnG7kg/xLI8onwLwv8mAG4KSLJghDgAsRh4xwuIS4O5qTAEijLtm3YhYimN4zIEoFeBZSFVxbYSEdkhEgkgrAIiiSlKHjwa2JVJFy15T0JBEAWApUACxFA5JDA+9OQQMYhgecCoqJQMoFEslAQAAtAIYATUCwILAEcwRFIhIUet3AJiCQCG+dwCcgF+L6PdoBCd0fkQBeCQY0syGAggBAlwY04CFwAhBBxIrAAJZGFSyA3bqHDJQsSx5BiPIA4woYEpW7bImMUEOcQyY0sEeiEwS4UgFLJkhu3cT3iUQAIgZIiC5F4uBcSgyUVdkgggIBUkMiCECACw3EkAZRKFi6BXFi4ZCMCNw7oEUiP3P+QDC4trhCHxV0iCzIYFEA6OCFyQaCQBQHACVWcXNgIFBZZ6OCwA7MQDgCfLJGIwwXgEqp43EVA3I1zJEWADkRunAzWoURAJDhZEAD8UwGKIqA0ELJEwAlxF2saiR/HRhkjEs8VF8GBeGqcUxIsEOkf6cJIBYkHwR2MeECcV0VuIykeOThsSIVEssgOMhyQOiSGi4dO8URgAVLIVrkkRhY9CkTu4OC4EueUZbACvUoklyxSAeLDdmEUAfJxQMVRZJyTQhY6gdzIQgQnCxJHJBKBBRAAC4B8ikCBAAqEBaoIXAIlEScb7zwoFEAWbhXiOjgQBQzHo4Ahyb/YC6nQyIIAKGiwJZH0IXmUhFQCFAK5sHDJRgQuAJcQ8YiQ/mnZqNgqApeAG4GQBRmMeBI4gcLAicCCAyARyI1bJMGNQO5gG3YhVIBCIxJ3IxEEQNJgG4kgAAIAEACEAF4F6HGFXLLQBxOI//uIqoFbE48sCAA9wjbceBI4EOUCITduSYRCIHewFdEiEBHKgJcPACJACizlBwHiOjghykIuLCIpF1m4BCQRkIXg++EbD0QEkEWWCBABuLBARMCHBAI+EVAI3bSKQBwOiASq7gIlDqTGXXCUBksgHsXAjUABg5OgV4nhLCQpbikOypCIp4IDCCMLAsR55EIE4EaIuxU+8N8cEEcYCAASIXIjEiVVEQQMiaqwyEUw8SpCLtmqgMiNp5JIFjoBLsiQNhJBCBQZ56TAAtDJghAGjjNwKIEsXAK5sHEgKXLBAbiDLUQCkiKQQhYiEVjicUviYAU6QDrIcEDAkNhGPCUhV0TAAbhkQYA4J5eUuIUOQCEQH9JGIggBWYjAEoetApIiDHRh5A9HUERVUlwhTpbCwAHigy2SAOhkQQDiZOEORpQUEcSAfyIgy3BAOZQUkcEuJcECSCULsm1sI2y4JOgAiiULUgXSYasX0iHjSEQ0CFkQIM7hEuIiOED6cHbIgLhInGxVIRCHQ1Xkx3RR2jYit5FKSWRRQkTAqxBPijhIhKr4IV0EQyc7MAvJiVSQOAanRko87F9y5CJURUKsUuAOKcb14QIQAyD1EwFZ4kDeuAu+DaUqiVyyyBghroADUVIV2UZSVaRS6v8DAAD//16HGsUAAAAGSURBVAMACZsPeZRtpqIAAAAASUVORK5CYII=" alt="Melhores Amigos" style="height:40px;width:auto;object-fit:contain;display:block;border-radius:8px;background:white;padding:3px;flex-shrink:0">
+      <div class="brand-icon" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0ZM17 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0ZM5 10a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3ZM19 10a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/>
+          <path d="M12 21c-4.418 0-8-3.134-8-7 0-2 1-3.5 2.5-4.5S9 8 12 8s4 .5 5.5 1.5S20 12 20 14c0 3.866-3.582 7-8 7Z"/>
+        </svg>
+      </div>
+      <div class="brand-copy">
+        <strong>Melhores Amigos</strong>
+        <span>Clínica Veterinária · São Sebastião</span>
+      </div>
+    </a>
+
+    <ul role="list">
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#equipe">Equipe</a></li>
+      <li><a href="#avaliacoes">Avaliações</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+
+    <a href="https://wa.me/5512991419873?text=Olá!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener" class="nav-phone" aria-label="Chamar no WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+      Falar no WhatsApp
+    </a>
+
+    <button class="hamburger" id="hbg" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<nav class="mobile-drawer" id="drawer" aria-label="Menu mobile">
+  <a href="#servicos">Serviços</a>
+  <a href="#equipe">Equipe</a>
+  <a href="#avaliacoes">Avaliações</a>
+  <a href="#faq">FAQ</a>
+  <a href="#contato">Contato</a>
+  <a href="https://wa.me/5512991419873?text=Olá!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener" class="m-cta" style="background:#25D366">Falar no WhatsApp</a>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero" aria-label="Apresentação da clínica">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-label">São Sebastião, SP — Litoral Norte</div>
+
+      <h1>
+        Cuidado com<br>
+        <em>amor</em> e ciência,<br>
+        24 horas por dia
+      </h1>
+
+      <p class="hero-desc">
+        A clínica veterinária mais completa do litoral norte de São Paulo. Atendemos seu pet com a mesma dedicação de sempre — seja numa terça de manhã ou numa madrugada de domingo.
+      </p>
+
+      <div class="hero-actions">
+        <a href="tel:+5512991419873" class="btn-sand">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.27-.85a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Agendar consulta
+        </a>
+        <a href="#servicos" class="btn-ghost-w">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          Ver serviços
+        </a>
+      </div>
+
+      <div class="hero-trust">
+        <div class="hero-stars">
+          <div class="star-row" aria-label="4,6 de 5 estrelas">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.09 6.41H22l-5.45 3.96 2.09 6.41L12 14.82l-6.64 3.96 2.09-6.41L2 8.41z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.09 6.41H22l-5.45 3.96 2.09 6.41L12 14.82l-6.64 3.96 2.09-6.41L2 8.41z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.09 6.41H22l-5.45 3.96 2.09 6.41L12 14.82l-6.64 3.96 2.09-6.41L2 8.41z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.09 6.41H22l-5.45 3.96 2.09 6.41L12 14.82l-6.64 3.96 2.09-6.41L2 8.41z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.09 6.41H22l-5.45 3.96 2.09 6.41L12 14.82l-6.64 3.96 2.09-6.41L2 8.41z"/></svg>
+          </div>
+          <div class="hero-stars-text"><strong>4,6</strong> · 76 avaliações no Google</div>
+        </div>
+        <div class="hero-divider-v" aria-hidden="true"></div>
+        <div class="open-now">
+          <div class="pulse-dot" aria-hidden="true"></div>
+          Aberto agora · atendimento 24h
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-card" aria-hidden="true">
+      <div class="hc-header">
+        <div class="hc-header-top">
+          <span class="hc-title">Serviços disponíveis</span>
+          <span class="hc-live">Online agora</span>
+        </div>
+        <span class="hc-sub">Atendimento imediato para o seu pet</span>
+      </div>
+      <div class="hc-body">
+        <div class="hc-row">
+          <div class="hc-dot" style="background:#4ADE80"></div>
+          <div class="hc-row-text">
+            <strong>Consulta Clínica Geral</strong>
+            <span>Diagnóstico e acompanhamento</span>
+          </div>
+          <div class="hc-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+        </div>
+        <div class="hc-row">
+          <div class="hc-dot" style="background:#F4A544"></div>
+          <div class="hc-row-text">
+            <strong>Vacinação</strong>
+            <span>Calendário completo</span>
+          </div>
+          <div class="hc-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+        </div>
+        <div class="hc-row">
+          <div class="hc-dot" style="background:#60A5FA"></div>
+          <div class="hc-row-text">
+            <strong>Exames Laboratoriais</strong>
+            <span>Resultados rápidos</span>
+          </div>
+          <div class="hc-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+        </div>
+        <div class="hc-row">
+          <div class="hc-dot" style="background:#E76F51"></div>
+          <div class="hc-row-text">
+            <strong>Emergências 24h</strong>
+            <span>Prioridade máxima, sem espera</span>
+          </div>
+          <div class="hc-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+        </div>
+        <div class="hc-row">
+          <div class="hc-dot" style="background:#A855F7"></div>
+          <div class="hc-row-text">
+            <strong>Especialidade Felina</strong>
+            <span>Dra. Cris · especialista em gatos</span>
+          </div>
+          <div class="hc-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+        </div>
+      </div>
+      <div class="hc-footer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Av. Guarda Mor Lobo Viana, 1503 · São Sebastião</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WAVE ─── -->
+<div class="wave-divider" aria-hidden="true">
+  <svg viewBox="0 0 1440 56" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,28 C240,56 480,0 720,28 C960,56 1200,0 1440,28 L1440,56 L0,56 Z" fill="#0B3D3A"/>
+  </svg>
+</div>
+
+<!-- ─── STATS ─── -->
+<div class="stats-strip" role="region" aria-label="Números da clínica">
+  <div class="stats-inner">
+    <div class="stat">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Atendimento ininterrupto</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">10+</div>
+      <div class="stat-label">Anos em São Sebastião</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">4,6★</div>
+      <div class="stat-label">Nota no Google</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">76</div>
+      <div class="stat-label">Famílias avaliaram</div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── WAVE ─── -->
+<div class="wave-divider" aria-hidden="true">
+  <svg viewBox="0 0 1440 56" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,28 C360,0 720,56 1080,28 C1260,14 1360,28 1440,20 L1440,0 L0,0 Z" fill="#0B3D3A"/>
+  </svg>
+</div>
+
+<!-- ─── SERVICES ─── -->
+<section class="section" id="servicos" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Nossos Serviços</span>
+      <h2 id="svc-h">Tudo que o seu pet precisa,<br><em>reunido em um só lugar</em></h2>
+      <p class="sec-desc">Estrutura completa com equipamentos modernos e profissionais apaixonados pelo que fazem — do check-up de rotina à cirurgia de emergência.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="svc-card c1">
+        <div class="svc-icon" style="background:#C7F0EB">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2A9D8F" stroke-width="2.2" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <h3>Consulta Clínica Geral</h3>
+        <p>Avaliação completa, diagnóstico preciso e acompanhamento contínuo da saúde do seu pet. Prevenção e tratamento com excelência.</p>
+        <span class="svc-tag" style="background:#C7F0EB;color:#2A9D8F">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          Disponível 24h
+        </span>
+        <br>
+        <a href="https://wa.me/5512991419873?text=Olá!%20Gostaria%20de%20agendar%20uma%20*Consulta%20Clínica*%20para%20o%20meu%20pet." target="_blank" rel="noopener" class="svc-wa">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.121 1.533 5.857L.057 23.428a.5.5 0 0 0 .609.61l5.71-1.496A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.799 9.799 0 0 1-5.003-1.374l-.359-.214-3.722.976.992-3.628-.234-.373A9.79 9.79 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+          Agendar consulta
+        </a>
+      </div>
+
+      <div class="svc-card c2">
+        <div class="svc-icon" style="background:#FEF3E2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#F4A544" stroke-width="2.2" aria-hidden="true"><path d="M9 12l2 2 4-4"/><path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7z"/></svg>
+        </div>
+        <h3>Exames Laboratoriais</h3>
+        <p>Sangue, urina, fezes e outros procedimentos com resultados ágeis e precisos para orientar o tratamento correto.</p>
+        <span class="svc-tag" style="background:#FEF3E2;color:#D4882A">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          Alta precisão
+        </span>
+        <br>
+        <a href="https://wa.me/5512991419873?text=Olá!%20Gostaria%20de%20agendar%20*Exames%20Laboratoriais*%20para%20o%20meu%20pet." target="_blank" rel="noopener" class="svc-wa">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.121 1.533 5.857L.057 23.428a.5.5 0 0 0 .609.61l5.71-1.496A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.799 9.799 0 0 1-5.003-1.374l-.359-.214-3.722.976.992-3.628-.234-.373A9.79 9.79 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+          Solicitar exames
+        </a>
+      </div>
+
+      <div class="svc-card c3">
+        <div class="svc-icon" style="background:#EFF6FF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2.2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Vacinação</h3>
+        <p>Calendário completo para cães, gatos e outros animais. Vacinas de qualidade e controle de reforços para manter a proteção em dia.</p>
+        <span class="svc-tag" style="background:#EFF6FF;color:#3B82F6">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          Cães e gatos
+        </span>
+        <br>
+        <a href="https://wa.me/5512991419873?text=Olá!%20Gostaria%20de%20agendar%20a%20*Vacinação*%20do%20meu%20pet." target="_blank" rel="noopener" class="svc-wa">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.121 1.533 5.857L.057 23.428a.5.5 0 0 0 .609.61l5.71-1.496A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.799 9.799 0 0 1-5.003-1.374l-.359-.214-3.722.976.992-3.628-.234-.373A9.79 9.79 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+          Vacinar meu pet
+        </a>
+      </div>
+
+      <div class="svc-card c4">
+        <div class="svc-icon" style="background:#F0FDF4">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </div>
+        <h3>Cirurgias</h3>
+        <p>Centro cirúrgico equipado para procedimentos eletivos e de urgência. Equipe experiente, ambiente seguro e recuperação monitorada.</p>
+        <span class="svc-tag" style="background:#F0FDF4;color:#16A34A">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          Centro cirúrgico
+        </span>
+        <br>
+        <a href="https://wa.me/5512991419873?text=Olá!%20Gostaria%20de%20informações%20sobre%20*Cirurgias*%20para%20o%20meu%20pet." target="_blank" rel="noopener" class="svc-wa">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.121 1.533 5.857L.057 23.428a.5.5 0 0 0 .609.61l5.71-1.496A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.799 9.799 0 0 1-5.003-1.374l-.359-.214-3.722.976.992-3.628-.234-.373A9.79 9.79 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+          Falar sobre cirurgia
+        </a>
+      </div>
+
+      <div class="svc-card c5">
+        <div class="svc-icon" style="background:#FAF5FF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#9333EA" stroke-width="2.2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <h3>Especialidade Felina</h3>
+        <p>Atendimento exclusivo para gatos com a Dra. Cris, especialista em medicina felina. Ambiente calmo e abordagem pensada para os miaus.</p>
+        <span class="svc-tag" style="background:#FAF5FF;color:#9333EA">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          Especialista
+        </span>
+        <br>
+        <a href="https://wa.me/5512991419873?text=Olá!%20Gostaria%20de%20agendar%20uma%20consulta%20na%20*Especialidade%20Felina*%20com%20a%20Dra.%20Cris." target="_blank" rel="noopener" class="svc-wa">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.121 1.533 5.857L.057 23.428a.5.5 0 0 0 .609.61l5.71-1.496A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.799 9.799 0 0 1-5.003-1.374l-.359-.214-3.722.976.992-3.628-.234-.373A9.79 9.79 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+          Agendar com Dra. Cris
+        </a>
+      </div>
+
+      <div class="svc-card c6">
+        <div class="svc-icon" style="background:#FFF4F2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#E76F51" stroke-width="2.2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <h3>Emergências 24h</h3>
+        <p>Pronto atendimento a qualquer hora do dia ou da noite. Quando o seu pet precisar urgentemente, estamos prontos para agir.</p>
+        <span class="svc-tag" style="background:#FFF4F2;color:#E76F51">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          Prioridade máxima
+        </span>
+        <br>
+        <a href="https://wa.me/5512991419873?text=EMERGÊNCIA!%20Meu%20pet%20precisa%20de%20atendimento%20urgente." target="_blank" rel="noopener" class="svc-wa" style="background:#E76F51;">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.121 1.533 5.857L.057 23.428a.5.5 0 0 0 .609.61l5.71-1.496A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.799 9.799 0 0 1-5.003-1.374l-.359-.214-3.722.976.992-3.628-.234-.373A9.79 9.79 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+          Chamar agora — emergência
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WHY ─── -->
+<section class="section bg-ocean-light" aria-labelledby="why-h">
+  <div class="wrap">
+    <div class="why-grid">
+      <div>
+        <span class="eyebrow">Por que nos escolher</span>
+        <h2 id="why-h">Uma clínica que você pode<br><em>confiar de olhos fechados</em></h2>
+        <p class="sec-desc">Há mais de 10 anos cuidando dos pets de São Sebastião. Construímos uma reputação baseada em resultados, carinho e transparência.</p>
+
+        <div class="why-items">
+          <div class="why-item">
+            <div class="wi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div>
+              <h4>Atendimento 24h, sem exceção</h4>
+              <p>Emergências não avisam. Estamos disponíveis a qualquer hora — segunda de manhã ou madrugada de feriado.</p>
+            </div>
+          </div>
+
+          <div class="why-item">
+            <div class="wi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <div>
+              <h4>Equipe especializada e comprometida</h4>
+              <p>Veterinários com especialidades — incluindo medicina felina exclusiva — e uma equipe que trata cada animal como próprio.</p>
+            </div>
+          </div>
+
+          <div class="why-item">
+            <div class="wi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+            <div>
+              <h4>Estrutura completa em um endereço</h4>
+              <p>Consultas, exames, cirurgias, vacinação e emergências — tudo aqui. Sem precisar levar o pet de um lugar para outro.</p>
+            </div>
+          </div>
+
+          <div class="why-item">
+            <div class="wi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <div>
+              <h4>Cuidamos como se fosse nosso</h4>
+              <p>Cada animal que entra aqui é tratado com carinho genuíno. Nossos clientes sentem isso — as avaliações falam por si.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="why-visual" aria-hidden="true">
+        <div class="wv-card featured">
+          <div class="wv-num">24/7</div>
+          <div class="wv-label">Atendimento todos os dias,<br>sem interrupção</div>
+        </div>
+        <div class="wv-card">
+          <div class="wv-num">10+</div>
+          <div class="wv-label">Anos de experiência em São Sebastião</div>
+        </div>
+        <div class="wv-card">
+          <div class="wv-num">4,6★</div>
+          <div class="wv-label">Nota média no Google</div>
+        </div>
+        <div class="wv-card" style="grid-column:1/-1">
+          <div class="wv-num">76</div>
+          <div class="wv-label">Avaliações verificadas no Google</div>
+        </div>
+        <div class="wv-card" style="grid-column:1/-1">
+          <div class="wv-num" style="color:#E76F51">100%</div>
+          <div class="wv-label">Comprometidos com o bem-estar animal</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TEAM ─── -->
+<section class="section bg-teal-light" id="equipe" aria-labelledby="team-h">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Nossa Equipe</span>
+      <h2 id="team-h">Profissionais que escolheram<br><em>esta profissão por amor</em></h2>
+      <p class="sec-desc">Desde a recepção até os veterinários, todos são excelentes. Conheça quem cuida do seu melhor amigo.</p>
+    </div>
+
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-band" style="background:linear-gradient(135deg,#0B3D3A,#2A9D8F)"></div>
+        <div class="team-av" style="background:linear-gradient(135deg,#062825,#0B3D3A)">CG</div>
+        <div class="team-body">
+          <h3>Dra. Cris</h3>
+          <div class="team-role">Especialista em Felinos</div>
+          <p>Referência em medicina felina no litoral norte. Cuida de gatos com atenção singular e domínio técnico — já foram mais de 9 felinos de uma só família.</p>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-band" style="background:linear-gradient(135deg,#C2570A,#F4A544)"></div>
+        <div class="team-av" style="background:linear-gradient(135deg,#92400E,#C2570A)">MV</div>
+        <div class="team-body">
+          <h3>Dra. Marina</h3>
+          <div class="team-role" style="color:#C2570A">Clínica Geral</div>
+          <p>Atende com excelência e dedica atenção genuína a cada pet. Reconhecida pelo cuidado que coloca em cada consulta, como se fosse seu próprio animal.</p>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-band" style="background:linear-gradient(135deg,#1E3A8A,#3B82F6)"></div>
+        <div class="team-av" style="background:linear-gradient(135deg,#1E3A8A,#1E40AF)">GS</div>
+        <div class="team-body">
+          <h3>Dr. Gustavo</h3>
+          <div class="team-role" style="color:#3B82F6">Diretor Clínico</div>
+          <p>Responsável pelo padrão de excelência da clínica. Lidera as melhorias estruturais e garante que cada profissional seja escolhido com critério e carinho.</p>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-band" style="background:linear-gradient(135deg,#6B21A8,#A855F7)"></div>
+        <div class="team-av" style="background:linear-gradient(135deg,#4C1D95,#6B21A8)">PM</div>
+        <div class="team-body">
+          <h3>Dra. Patrícia</h3>
+          <div class="team-role" style="color:#9333EA">Diretora Clínica</div>
+          <p>Co-diretora que cuida do lado humano da clínica — desde o acolhimento dos tutores até a formação da equipe que escolhem com cuidado.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── REVIEWS ─── -->
+<section class="section bg-sand" id="avaliacoes" aria-labelledby="rv-h">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Avaliações</span>
+      <h2 id="rv-h">O que as famílias de<br><em>São Sebastião dizem</em></h2>
+      <p class="sec-desc">76 avaliações verificadas no Google. Não palavras nossas — palavras de quem trouxe o pet e viveu a diferença.</p>
+    </div>
+
+    <div class="rating-card">
+      <div class="rating-big">
+        <div class="rating-number">4,6</div>
+        <div class="stars-row" aria-label="4,6 de 5 estrelas">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.09 6.41H22l-5.45 3.96 2.09 6.41L12 14.82l-6.64 3.96 2.09-6.41L2 8.41z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.09 6.41H22l-5.45 3.96 2.09 6.41L12 14.82l-6.64 3.96 2.09-6.41L2 8.41z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.09 6.41H22l-5.45 3.96 2.09 6.41L12 14.82l-6.64 3.96 2.09-6.41L2 8.41z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.09 6.41H22l-5.45 3.96 2.09 6.41L12 14.82l-6.64 3.96 2.09-6.41L2 8.41z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.09 6.41H22l-5.45 3.96 2.09 6.41L12 14.82l-6.64 3.96 2.09-6.41L2 8.41z"/></svg>
+        </div>
+        <div class="rating-count">76 avaliações no Google</div>
+      </div>
+
+      <div class="rating-bars-wrap">
+        <div class="bar-r"><span class="bar-r-lbl">5</span><div class="bar-track"><div class="bar-fill" style="width:72%"></div></div><span class="bar-pct">72%</span></div>
+        <div class="bar-r"><span class="bar-r-lbl">4</span><div class="bar-track"><div class="bar-fill" style="width:14%"></div></div><span class="bar-pct">14%</span></div>
+        <div class="bar-r"><span class="bar-r-lbl">3</span><div class="bar-track"><div class="bar-fill" style="width:8%"></div></div><span class="bar-pct">8%</span></div>
+        <div class="bar-r"><span class="bar-r-lbl">2</span><div class="bar-track"><div class="bar-fill" style="width:3%"></div></div><span class="bar-pct">3%</span></div>
+        <div class="bar-r"><span class="bar-r-lbl">1</span><div class="bar-track"><div class="bar-fill" style="width:3%"></div></div><span class="bar-pct">3%</span></div>
+      </div>
+
+      <div class="rating-quotes">
+        <div class="rq-item">"Desde a recepção até os profissionais veterinários, são excelentes."</div>
+        <div class="rq-item">"A melhor clínica vet de São Sebastião! Tem todos os serviços em um só lugar."</div>
+        <div class="rq-item">"Esse ano faz 10 anos que meus pets frequentam a clínica. Sou grata por ter profissionais tão competentes em minha cidade."</div>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="rv-top">
+          <div class="rv-stars" aria-label="5 estrelas">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.09 6.41H22l-5.45 3.96 2.09 6.41L12 14.82l-6.64 3.96 2.09-6.41L2 8.41z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.09 6.41H22l-5.45 3.96 2.09 6.41L12 14.82l-6.64 3.96 2.09-6.41L2 8.41z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.09 6.41H22l-5.45 3.96 2.09 6.41L12 14.82l-6.64 3.96 2.09-6.41L2 8.41z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.09 6.41H22l-5.45 3.96 2.09 6.41L12 14.82l-6.64 3.96 2.09-6.41L2 8.41z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.09 6.41H22l-5.45 3.96 2.09 6.41L12 14.82l-6.64 3.96 2.09-6.41L2 8.41z"/></svg>
+          </div>
+          <span class="rv-date">9 meses atrás</span>
+        </div>
+        <div class="rv-quote" aria-hidden="true">"</div>
+        <p class="rv-text">A Clínica Veterinária Melhores Amigos superou minhas expectativas. Todos os serviços que oferecem são muito completos. Experiência na área nem se fala… obrigado Doutores!</p>
+        <div class="rv-author">
+          <div class="rv-av" style="background:linear-gradient(135deg,#0B3D3A,#2A9D8F)">BT</div>
+          <div>
+            <div class="rv-name">Beto Tainha</div>
+            <div class="rv-meta">2 avaliações · 10 fotos</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="rv-top">
+          <div class="rv-stars" aria-label="5 estrelas">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.09 6.41H22l-5.45 3.96 2.09 6.41L12 14.82l-6.64 3.96 2.09-6.41L2 8.41z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.09 6.41H22l-5.45 3.96 2.09 6.41L12 14.82l-6.64 3.96 2.09-6.41L2 8.41z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.09 6.41H22l-5.45 3.96 2.09 6.41L12 14.82l-6.64 3.96 2.09-6.41L2 8.41z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.09 6.41H22l-5.45 3.96 2.09 6.41L12 14.82l-6.64 3.96 2.09-6.41L2 8.41z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.09 6.41H22l-5.45 3.96 2.09 6.41L12 14.82l-6.64 3.96 2.09-6.41L2 8.41z"/></svg>
+          </div>
+          <span class="rv-date">9 meses atrás</span>
+        </div>
+        <div class="rv-quote" aria-hidden="true">"</div>
+        <p class="rv-text">A melhor clínica vet de São Sebastião! Tem todos os serviços em um só lugar. Recomendo sem hesitar para qualquer pessoa que ama seus animais e quer o melhor para eles.</p>
+        <div class="rv-author">
+          <div class="rv-av" style="background:linear-gradient(135deg,#C2570A,#F4A544)">MC</div>
+          <div>
+            <div class="rv-name">Mariana Cavalcante</div>
+            <div class="rv-meta">8 avaliações · 10 fotos</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="rv-top">
+          <div class="rv-stars" aria-label="5 estrelas">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.09 6.41H22l-5.45 3.96 2.09 6.41L12 14.82l-6.64 3.96 2.09-6.41L2 8.41z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.09 6.41H22l-5.45 3.96 2.09 6.41L12 14.82l-6.64 3.96 2.09-6.41L2 8.41z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.09 6.41H22l-5.45 3.96 2.09 6.41L12 14.82l-6.64 3.96 2.09-6.41L2 8.41z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.09 6.41H22l-5.45 3.96 2.09 6.41L12 14.82l-6.64 3.96 2.09-6.41L2 8.41z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.09 6.41H22l-5.45 3.96 2.09 6.41L12 14.82l-6.64 3.96 2.09-6.41L2 8.41z"/></svg>
+          </div>
+          <span class="rv-date">1 ano atrás</span>
+        </div>
+        <div class="rv-quote" aria-hidden="true">"</div>
+        <p class="rv-text">Esse ano faz 10 anos que meus pets frequentam a clínica. A Dra Cris é especialista em felinos — já passaram 9 gatos pelos seus cuidados. Dra Marina é um amor. Lambeijos dos 6 miaus que estão entre nós graças à correria feita nos momentos difíceis!</p>
+        <div class="rv-author">
+          <div class="rv-av" style="background:linear-gradient(135deg,#6B21A8,#A855F7)">MM</div>
+          <div>
+            <div class="rv-name">Michelle Muniz</div>
+            <div class="rv-meta">9 avaliações · cliente há 10 anos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── GALLERY ─── -->
+<section class="section bg-sand" aria-labelledby="gallery-h">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Nossa Estrutura</span>
+      <h2 id="gallery-h">Uma clínica feita para<br><em>deixar seu pet confortável</em></h2>
+      <p class="sec-desc">Ambiente acolhedor, limpo e bem equipado — porque o bem-estar começa antes mesmo da consulta.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <!-- Item grande esquerda -->
+      <div class="gallery-item">
+        <img class="gallery-img" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAEv0DICHDPmXEzbi8dqsqU2g_NOvu-2BRu7Ug5Cuvjx1QiN6Rqk1QJi0UyRkPst4Dw_wZLPaOEVEsBLxe4K3_ws66jWr_4xIfsZ749UfbNJTn7w5Ph-a6jmvVaE4hoqWaWFKWFI8MrkOmbY=w800-h1200-k-no" alt="Clínica Melhores Amigos" loading="eager" referrerpolicy="no-referrer">
+        <div class="gallery-overlay"><span class="gallery-label">Clínica Melhores Amigos</span></div>
+      </div>
+      <!-- Linha superior direita -->
+      <div class="gallery-item">
+        <img class="gallery-img" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAG5sBgkVsuQlAV-0TdBL3QftiOaZC7PcbtRdE-YwhlTDdxbvqBlwsdH0KhPFTPCr3jiYcKNd-2T4BtDke-zDlYEx5hYwGpQc4VBH8pmmxV1bNQ7VuKHhMJl0Fe_WBw727Zx6aTU=w800-h800-k-no" alt="Instalações" loading="lazy" referrerpolicy="no-referrer">
+        <div class="gallery-overlay"><span class="gallery-label">Nossas Instalações</span></div>
+      </div>
+      <div class="gallery-item">
+        <img class="gallery-img" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAEc8GZQwuEjGlHn78f53f_rn-7B4jc7Pw1p-W-RYoiTSXa7LvRjj3UZgtO6z0plBKhNmayZywJU_I4VlP4M3QoAK7TgS8dy5n_yD2HH8UPqVpGPeT7FIjr07Oe-bWbzeBTKk1TT1jDgU_kd=w800-h450-k-no" alt="Estrutura" loading="lazy" referrerpolicy="no-referrer">
+        <div class="gallery-overlay"><span class="gallery-label">Estrutura Completa</span></div>
+      </div>
+      <!-- Linha inferior direita -->
+      <div class="gallery-item">
+        <img class="gallery-img" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAGOQhFaYpSx9trOMNKmOV5xdqZPZTKzXflilaOkk09bh6gL-PhndtmhWPamDV3hbtpx7yvcqiH174EHzIuum8L5MK6VllsO054AHSc9d100GVhZE2mx1RBRRe035fFxF5SqqOcrrYyqX28r=w800-h1200-k-no" alt="Atendimento" loading="eager" referrerpolicy="no-referrer">
+        <div class="gallery-overlay"><span class="gallery-label">Atendimento 24h</span></div>
+      </div>
+      <div class="gallery-item">
+        <img class="gallery-img" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAHCP-8Fh-R2hbeiLhzA7HoRh33V3X6y2QIESwTOuInNVp9lX2fa4s0XMD4Q0vtehu2DDRsVU_6Cov3I47PfuBaaXzz3DmSdQ65r57dhMr048oTFAS-h0tURjt6QO2on-Ur5jZt5HQ=w800-h568-k-no" alt="Clínica Veterinária Melhores Amigos" loading="lazy" referrerpolicy="no-referrer">
+        <div class="gallery-overlay"><span class="gallery-label">Nossa Clínica</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── FAQ ─── -->
+<section class="section bg-coral-light" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Dúvidas Frequentes</span>
+      <h2 id="faq-h">Perguntas que mais<br><em>recebemos dos tutores</em></h2>
+      <p class="sec-desc">Reunimos as dúvidas mais comuns. Não encontrou resposta? Ligue para nós — estamos sempre disponíveis.</p>
+    </div>
+
+    <div class="faq-wrap">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" aria-controls="f1">
+          A clínica realmente atende 24 horas?
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-body" id="f1" role="region">
+          <p>Sim, sem exceção. A Clínica Veterinária Melhores Amigos atende 24 horas por dia, 7 dias por semana, incluindo feriados. Em caso de emergência, ligue a qualquer hora para (12) 99141-9873.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" aria-controls="f2">
+          Quais animais vocês atendem?
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-body" id="f2" role="region">
+          <p>Atendemos principalmente cães e gatos, com especialidade felina exclusiva pela Dra. Cris. Para outros animais de estimação, entre em contato para verificar disponibilidade.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" aria-controls="f3">
+          Preciso agendar ou posso ir direto?
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-body" id="f3" role="region">
+          <p>Emergências são atendidas imediatamente, sem agendamento. Para consultas de rotina, recomendamos ligar antes para garantir o horário e evitar espera desnecessária.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" aria-controls="f4">
+          A clínica realiza cirurgias?
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-body" id="f4" role="region">
+          <p>Sim. Nosso centro cirúrgico está equipado para procedimentos eletivos (como castração) e cirurgias de urgência. A equipe garante segurança e cuidado em todo o processo.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" aria-controls="f5">
+          Onde fica a clínica?
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-body" id="f5" role="region">
+          <p>Estamos na Av. Guarda Mor Lobo Viana, 1503 — Praia do Porto Grande, São Sebastião – SP, CEP 11660-000. Acesso fácil com estacionamento próximo.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" aria-controls="f6">
+          Como proceder em uma emergência?
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-body" id="f6" role="region">
+          <p>Ligue imediatamente para (12) 99141-9873. Em situações de risco imediato, venha direto à clínica — atendemos emergências com prioridade máxima, sem espera.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<div class="wave-divider" aria-hidden="true">
+  <svg viewBox="0 0 1440 56" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,20 C360,56 720,0 1080,32 C1260,48 1360,16 1440,28 L1440,56 L0,56 Z" fill="#0B3D3A"/>
+  </svg>
+</div>
+
+<section class="cta-section" role="complementary" aria-label="Chamada para ação">
+  <div class="cta-inner">
+    <span class="eyebrow">Fale conosco</span>
+    <h2>Seu pet merece cuidado<br><em>quando mais precisar</em></h2>
+    <p>Atendimento 24 horas, equipe especializada, estrutura completa. Ligue agora — estamos em São Sebastião esperando pelo seu melhor amigo.</p>
+
+    <div class="cta-btns">
+      <a href="tel:+5512991419873" class="btn-sand" style="font-size:1.05rem;padding:16px 32px;border-radius:12px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.27-.85a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        (12) 99141-9873
+      </a>
+      <a href="#contato" class="btn-ghost-w" style="font-size:1.05rem;padding:16px 32px;border-radius:12px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Como chegar
+      </a>
+    </div>
+
+    <div class="cta-perks">
+      <div class="cta-perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Atendimento imediato</div>
+      <div class="cta-perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> 24h todos os dias</div>
+      <div class="cta-perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Equipe especializada</div>
+      <div class="cta-perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Estrutura completa</div>
+    </div>
+  </div>
+</section>
+
+<div class="wave-divider" aria-hidden="true">
+  <svg viewBox="0 0 1440 56" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,28 C240,8 480,48 720,20 C960,-8 1200,44 1440,28 L1440,0 L0,0 Z" fill="#0B3D3A"/>
+  </svg>
+</div>
+
+<!-- ─── CONTACT ─── -->
+<section class="section bg-ocean-light" id="contato" aria-labelledby="ct-h">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Localização e Contato</span>
+      <h2 id="ct-h">Venha nos visitar<br><em>em São Sebastião</em></h2>
+      <p class="sec-desc">Praia do Porto Grande, acesso fácil, estacionamento próximo. Estamos esperando pelo seu pet.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Clínica Veterinária<br>Melhores Amigos</h3>
+        <p>Cuidando dos pets de São Sebastião com amor e técnica há mais de 10 anos.</p>
+
+        <div class="open-pill">
+          <div class="pulse-dot" style="width:7px;height:7px"></div>
+          Aberto agora · Atendimento 24h
+        </div>
+
+        <!-- Tabs -->
+        <div class="contact-tabs" role="tablist">
+          <button class="ctab active" id="tab-info" role="tab" aria-selected="true" aria-controls="panel-info" onclick="switchTab('info')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Informações
+          </button>
+          <button class="ctab" id="tab-map" role="tab" aria-selected="false" aria-controls="panel-map" onclick="switchTab('map')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Como Chegar
+          </button>
+        </div>
+
+        <!-- Panel: Informações -->
+        <div class="ctab-panel active" id="panel-info" role="tabpanel">
+          <div class="ci-list">
+            <div class="ci-row">
+              <div class="ci-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+              <div class="ci-txt">
+                <strong>Endereço</strong>
+                <span>Av. Guarda Mor Lobo Viana, 1503</span>
+                <span>Praia do Porto Grande · São Sebastião – SP</span>
+                <span>CEP 11660-000</span>
+              </div>
+            </div>
+
+            <div class="ci-row">
+              <div class="ci-ico" style="background:#F0FDF4;border-color:#86EFAC">
+                <svg viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+              </div>
+              <div class="ci-txt">
+                <strong>WhatsApp</strong>
+                <a href="https://wa.me/5512991419873?text=Olá!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener">(12) 99141-9873</a>
+              </div>
+            </div>
+
+            <div class="ci-row">
+              <div class="ci-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.27-.85a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+              <div class="ci-txt">
+                <strong>Telefone</strong>
+                <a href="tel:+5512991419873" style="font-family:var(--mono)">(12) 99141-9873</a>
+              </div>
+            </div>
+
+            <div class="ci-row">
+              <div class="ci-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+              <div class="ci-txt">
+                <strong>Funcionamento</strong>
+                <span>Segunda a Domingo · Feriados inclusos</span>
+                <span>24 horas ininterruptas</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-divider"></div>
+          <p style="font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);margin-bottom:12px">Redes sociais</p>
+          <div class="social-links">
+            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="soc-btn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              Facebook
+            </a>
+            <a href="https://wa.me/5512991419873" target="_blank" rel="noopener noreferrer" class="soc-btn" style="border-color:#86EFAC;color:#16A34A">
+              <svg viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+              WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Panel: Mapa -->
+        <div class="ctab-panel" id="panel-map" role="tabpanel">
+          <div class="map-inline">
+            <iframe
+              src="https://maps.google.com/maps?q=Av.+Guarda+Mor+Lobo+Viana,+1503,+S%C3%A3o+Sebasti%C3%A3o+SP&output=embed"
+              title="Mapa da Clínica Veterinária Melhores Amigos"
+              allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+          <a href="https://maps.google.com/?q=Av.+Guarda+Mor+Lobo+Viana,+1503,+S%C3%A3o+Sebasti%C3%A3o+SP" target="_blank" rel="noopener" class="directions-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            Abrir rota no Google Maps
+          </a>
+        </div>
+      </div>
+
+      <div class="map-side">
+        <iframe
+          src="https://maps.google.com/maps?q=Av.+Guarda+Mor+Lobo+Viana,+1503,+S%C3%A3o+Sebasti%C3%A3o+SP&output=embed"
+          title="Localização da Clínica Veterinária Melhores Amigos em São Sebastião, SP"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WHATSAPP FLOAT ─── -->
+<div class="wa-float" role="complementary" aria-label="Botão WhatsApp">
+  <div class="wa-bubble">Fale conosco agora!</div>
+  <a href="https://wa.me/5512991419873?text=Olá!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener" class="wa-btn" aria-label="Abrir WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<!-- ─── AGENDAMENTO ─── -->
+<section class="section bg-sand" aria-labelledby="agend-h">
+  <div class="wrap">
+    <div class="agend-wrap">
+
+      <!-- Info lateral -->
+      <div class="agend-info">
+        <div>
+          <span class="eyebrow">Agendamento Online</span>
+          <h2 id="agend-h" style="font-family:var(--display);font-size:clamp(1.7rem,3vw,2.5rem);font-weight:800;color:var(--ocean);line-height:1.2;margin-bottom:16px">Agende pelo site,<br><em style="color:var(--teal)">respondemos no WhatsApp</em></h2>
+          <p style="color:var(--muted);font-size:.95rem;line-height:1.75">Preencha o formulário e nossa equipe entra em contato para confirmar o horário. Rápido, fácil e sem precisar ligar.</p>
+        </div>
+
+        <div class="agend-badge">
+          <div class="agend-badge-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div>
+            <h4>Resposta rápida</h4>
+            <p>Confirmamos o agendamento em até 30 minutos durante o horário de funcionamento.</p>
+          </div>
+        </div>
+
+        <div class="agend-badge">
+          <div class="agend-badge-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.06 6.06l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div>
+            <h4>Atendimento 24h para emergências</h4>
+            <p>Para urgências, ligue direto: <strong>(12) 9 9141-9873</strong></p>
+          </div>
+        </div>
+
+        <div class="agend-badge">
+          <div class="agend-badge-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+          <div>
+            <h4>Sem burocracia</h4>
+            <p>Traga apenas o seu pet. Cuidamos de tudo com carinho e profissionalismo.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulário -->
+      <div class="agend-form">
+        <h3 style="font-family:var(--display);font-size:1.3rem;font-weight:700;color:var(--ocean);margin-bottom:24px">Solicitar agendamento</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="ag-nome">Seu nome *</label>
+            <input type="text" id="ag-nome" placeholder="Ex: Maria Silva" required>
+          </div>
+          <div class="form-group">
+            <label for="ag-tel">WhatsApp *</label>
+            <input type="tel" id="ag-tel" placeholder="(12) 9 ____-____" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="ag-pet">Nome do pet *</label>
+            <input type="text" id="ag-pet" placeholder="Ex: Thor">
+          </div>
+          <div class="form-group">
+            <label for="ag-especie">Espécie</label>
+            <select id="ag-especie">
+              <option value="">Selecione</option>
+              <option>Cão</option>
+              <option>Gato</option>
+              <option>Outro</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="ag-servico">Serviço desejado *</label>
+          <select id="ag-servico" required>
+            <option value="">Selecione o serviço</option>
+            <option>Consulta Clínica Geral</option>
+            <option>Exames Laboratoriais</option>
+            <option>Vacinação</option>
+            <option>Cirurgia</option>
+            <option>Especialidade Felina (Dra. Cris)</option>
+            <option>Emergência</option>
+            <option>Outro / Não sei ainda</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="ag-data">Data preferida</label>
+            <input type="date" id="ag-data">
+          </div>
+          <div class="form-group">
+            <label for="ag-turno">Turno</label>
+            <select id="ag-turno">
+              <option value="">Indiferente</option>
+              <option>Manhã</option>
+              <option>Tarde</option>
+              <option>Noite</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="ag-obs">Observações (opcional)</label>
+          <textarea id="ag-obs" placeholder="Descreva brevemente o motivo da consulta ou qualquer informação relevante..."></textarea>
+        </div>
+
+        <button type="button" class="form-submit" onclick="enviarAgendamento()">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.121 1.533 5.857L.057 23.428a.5.5 0 0 0 .609.61l5.71-1.496A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.799 9.799 0 0 1-5.003-1.374l-.359-.214-3.722.976.992-3.628-.234-.373A9.79 9.79 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+          Enviar pelo WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── INSTAGRAM ─── -->
+<section class="section" style="background:#fafafa" aria-labelledby="ig-h">
+  <div class="wrap" style="text-align:center">
+    <span class="eyebrow">Instagram</span>
+    <h2 id="ig-h" style="font-family:var(--display);font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;color:var(--ocean);margin-bottom:12px">Siga a nossa jornada<br><em style="font-style:italic;color:var(--teal)">@melhoresamigosvet</em></h2>
+    <p style="color:var(--muted);max-width:480px;margin:0 auto 40px;font-size:.95rem;line-height:1.7">Bastidores, dicas, momentos especiais dos nossos pacientes e muito carinho. Venha nos acompanhar!</p>
+
+    <a href="https://www.instagram.com/melhoresamigosvet/" target="_blank" rel="noopener"
+       style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#833AB4,#E1306C,#F77737);color:white;font-family:var(--body);font-weight:700;font-size:.95rem;padding:14px 28px;border-radius:50px;transition:opacity 180ms;text-decoration:none"
+       onmouseover="this.style.opacity='.88'" onmouseout="this.style.opacity='1'">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+      Ver no Instagram
+    </a>
+  </div>
+</section>
+
+<!-- ─── BLOG / DICAS ─── -->
+<section class="section bg-teal-light" aria-labelledby="blog-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Saúde &amp; Bem-estar</span>
+      <h2 id="blog-h">Dicas para cuidar bem<br><em>do seu melhor amigo</em></h2>
+      <p class="sec-desc">Informação de qualidade para tutores conscientes. Cuide do seu pet com mais confiança.</p>
+    </div>
+
+    <div class="blog-grid">
+      <div class="blog-card">
+        <div class="blog-thumb" style="background:#C7F0EB">🐶</div>
+        <div class="blog-body">
+          <p class="blog-cat">Prevenção</p>
+          <h3>Calendário de vacinação: o que seu cão precisa e quando</h3>
+          <p>V10, antirrábica, gripe canina — entenda quais vacinas são obrigatórias, quais são recomendadas e como manter o cartão em dia.</p>
+          <a href="https://wa.me/5512991419873?text=Olá!%20Vi%20a%20dica%20sobre%20vacinação%20no%20site%20e%20quero%20agendar%20para%20meu%20pet." target="_blank" rel="noopener" class="blog-link">
+            Agendar vacinação <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-thumb" style="background:#FAF5FF">🐱</div>
+        <div class="blog-body">
+          <p class="blog-cat">Gatos</p>
+          <h3>5 sinais de que seu gato está com dor (e muitos tutores não percebem)</h3>
+          <p>Gatos escondem desconforto muito bem. Aprenda a reconhecer alterações sutis de comportamento que indicam que algo não está bem.</p>
+          <a href="https://wa.me/5512991419873?text=Olá!%20Li%20sobre%20saúde%20felina%20no%20site%20e%20quero%20agendar%20uma%20consulta." target="_blank" rel="noopener" class="blog-link">
+            Consultar Dra. Cris <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-thumb" style="background:#FFF4F2">🚨</div>
+        <div class="blog-body">
+          <p class="blog-cat">Emergência</p>
+          <h3>O que fazer se seu pet engolir algo estranho: guia passo a passo</h3>
+          <p>Calma primeiro. Saiba o que nunca fazer, quando ir direto para a clínica e como descrever o ocorrido ao veterinário para agilizar o atendimento.</p>
+          <a href="https://wa.me/5512991419873?text=Olá!%20Preciso%20de%20orientação%20de%20emergência." target="_blank" rel="noopener" class="blog-link" style="color:#E76F51">
+            Falar agora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer role="contentinfo">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">
+        <div class="footer-brand-name">Melhores Amigos</div>
+        <div class="footer-brand-tag">Clínica Veterinária · São Sebastião, SP</div>
+      </div>
+      <p class="footer-desc">Cuidado veterinário com amor, ciência e dedicação no litoral norte de São Paulo. Atendemos seu pet 24 horas por dia, todos os dias.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Serviços</h4>
+      <ul>
+        <li><a href="#servicos">Consulta Clínica</a></li>
+        <li><a href="#servicos">Exames Laboratoriais</a></li>
+        <li><a href="#servicos">Vacinação</a></li>
+        <li><a href="#servicos">Cirurgias</a></li>
+        <li><a href="#servicos">Especialidade Felina</a></li>
+        <li><a href="#servicos">Emergências 24h</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>A Clínica</h4>
+      <ul>
+        <li><a href="#equipe">Nossa Equipe</a></li>
+        <li><a href="#avaliacoes">Avaliações</a></li>
+        <li><a href="#faq">Perguntas Frequentes</a></li>
+        <li><a href="#contato">Como Chegar</a></li>
+        <li><a href="tel:+5512991419873">(12) 99141-9873</a></li>
+        <li><a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2024 Clínica Veterinária Melhores Amigos · São Sebastião, SP</span>
+    <span>Av. Guarda Mor Lobo Viana, 1503 · (12) 99141-9873</span>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), { passive: true });
+
+  // Mobile menu
+  const hbg = document.getElementById('hbg');
+  const drawer = document.getElementById('drawer');
+  hbg.addEventListener('click', () => {
+    const open = drawer.classList.toggle('open');
+    hbg.setAttribute('aria-expanded', open);
+  });
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    drawer.classList.remove('open');
+    hbg.setAttribute('aria-expanded', 'false');
+  }));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+      document.querySelectorAll('.faq-q').forEach(b => {
+        b.setAttribute('aria-expanded', 'false');
+        document.getElementById(b.getAttribute('aria-controls')).classList.remove('open');
+      });
+      if (!isOpen) {
+        btn.setAttribute('aria-expanded', 'true');
+        document.getElementById(btn.getAttribute('aria-controls')).classList.add('open');
+      }
+    });
+  });
+
+  // Formulário de agendamento → WhatsApp
+  function enviarAgendamento() {
+    const nome    = document.getElementById('ag-nome').value.trim();
+    const tel     = document.getElementById('ag-tel').value.trim();
+    const pet     = document.getElementById('ag-pet').value.trim();
+    const especie = document.getElementById('ag-especie').value;
+    const servico = document.getElementById('ag-servico').value;
+    const data    = document.getElementById('ag-data').value;
+    const turno   = document.getElementById('ag-turno').value;
+    const obs     = document.getElementById('ag-obs').value.trim();
+
+    if (!nome || !tel || !servico) {
+      alert('Por favor, preencha pelo menos: seu nome, WhatsApp e o serviço desejado.');
+      return;
+    }
+
+    let dataFmt = data ? new Date(data + 'T12:00:00').toLocaleDateString('pt-BR') : '';
+
+    let msg = `*Solicitação de Agendamento*\n\n`;
+    msg += `👤 *Tutor:* ${nome}\n`;
+    msg += `📱 *WhatsApp:* ${tel}\n`;
+    if (pet)     msg += `🐾 *Pet:* ${pet}${especie ? ` (${especie})` : ''}\n`;
+    msg += `🩺 *Serviço:* ${servico}\n`;
+    if (dataFmt) msg += `📅 *Data preferida:* ${dataFmt}${turno ? ` — ${turno}` : ''}\n`;
+    if (obs)     msg += `📝 *Observações:* ${obs}\n`;
+
+    window.open('https://wa.me/5512991419873?text=' + encodeURIComponent(msg), '_blank');
+  }
+
+  // Tab switcher for contact section
+  function switchTab(id) {
+    document.querySelectorAll('.ctab').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+    document.querySelectorAll('.ctab-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    document.getElementById('tab-' + id).setAttribute('aria-selected','true');
+    document.getElementById('panel-' + id).classList.add('active');
+  }
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('nav ul a');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => { l.style.color = ''; l.style.background = ''; });
+        const a = document.querySelector(`nav ul a[href="#${e.target.id}"]`);
+        if (a) { a.style.color = 'var(--ocean)'; a.style.background = 'var(--cream)'; }
+      }
+    });
+  }, { threshold: 0.45 });
+  sections.forEach(s => io.observe(s));
+</script>
+</body>
+</html>
