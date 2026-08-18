@@ -1152,6 +1152,7 @@
       border-radius: var(--r-lg);
       overflow: hidden;
       position: relative;
+      cursor: zoom-in;
       cursor: pointer;
     }
 
@@ -1945,18 +1946,25 @@
     </div>
 
     <div class="gallery-grid" style="grid-template-columns: 1fr 1fr; grid-template-rows: 280px;">
-      <div class="gallery-item" style="grid-row: auto">
+      <div class="gallery-item" style="grid-row: auto" onclick="openLightbox('fotos/foto3.jpg','Clínica Melhores Amigos')">
         <img class="gallery-img" src="fotos/foto3.jpg" alt="Clínica Melhores Amigos" loading="eager">
         <div class="gallery-overlay"><span class="gallery-label">Clínica Melhores Amigos</span></div>
       </div>
-      <div class="gallery-item" style="grid-row: auto">
+      <div class="gallery-item" style="grid-row: auto" onclick="openLightbox('fotos/foto2.jpg','Nossas Instalações')">
         <img class="gallery-img" src="fotos/foto2.jpg" alt="Instalações" loading="lazy">
         <div class="gallery-overlay"><span class="gallery-label">Nossas Instalações</span></div>
       </div>
-      <div class="gallery-item" style="grid-column: 1 / -1; height: 260px">
+      <div class="gallery-item" style="grid-column: 1 / -1; height: 260px" onclick="openLightbox('fotos/estrutura.jpg','Estrutura Completa')">
         <img class="gallery-img" src="fotos/estrutura.jpg" alt="Estrutura" loading="lazy">
         <div class="gallery-overlay"><span class="gallery-label">Estrutura Completa</span></div>
       </div>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox" onclick="closeLightbox()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;cursor:zoom-out;align-items:center;justify-content:center;">
+      <button onclick="closeLightbox()" style="position:absolute;top:20px;right:24px;background:none;border:none;color:#fff;font-size:2rem;cursor:pointer;line-height:1;">✕</button>
+      <img id="lightbox-img" src="" alt="" style="max-width:92vw;max-height:88vh;border-radius:12px;box-shadow:0 8px 48px rgba(0,0,0,.6);object-fit:contain;">
+      <p id="lightbox-label" style="position:absolute;bottom:28px;left:50%;transform:translateX(-50%);color:#fff;font-family:'DM Sans',sans-serif;font-size:.95rem;background:rgba(0,0,0,.5);padding:6px 18px;border-radius:999px;white-space:nowrap;"></p>
     </div>
 
   </div>
@@ -2500,6 +2508,20 @@
     });
   }, { threshold: 0.45 });
   sections.forEach(s => io.observe(s));
+</script>
+<script>
+  function openLightbox(src, label) {
+    var lb = document.getElementById('lightbox');
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox-label').textContent = label;
+    lb.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').style.display = 'none';
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeLightbox(); });
 </script>
 </body>
 </html>
